@@ -27,6 +27,7 @@ def setup_argument_parser():
   train       - обучение модели предсказания
   predict     - предсказание эффективности для новых данных
   pipeline    - полный пайплайн: aggregate + features
+  analyze     - сводка по датасету и графики
   
 Примеры использования:
   python main.py collect --source ./sources --results ./data/raw
@@ -38,7 +39,7 @@ def setup_argument_parser():
     
     parser.add_argument(
         'mode',
-        choices=['collect', 'aggregate', 'features', 'train', 'predict', 'pipeline'],
+        choices=['collect', 'aggregate', 'features', 'train', 'predict', 'pipeline', 'analyze'],
         help='Режим работы приложения'
     )
     
@@ -95,6 +96,11 @@ def setup_argument_parser():
     ml_group.add_argument(
         '--model',
         help='Путь к модели'
+    )
+    ml_group.add_argument(
+        '--plots',
+        default='reports/plots',
+        help='Папка для графиков аналитики (по умолчанию: reports/plots)'
     )
     
     return parser
@@ -316,6 +322,33 @@ def mode_predict(args):
         return 1
 
 
+def mode_analyze(args):
+    """Сводка по признаковому датасету и сохранение графиков"""
+    logger = logging.getLogger(__name__)
+    logger.info("=== РЕЖИМ: Аналитика и графики ===")
+
+    os.environ.setdefault("MPLBACKEND", "Agg")
+    from pathlib import Path
+    from analyze import generate_plots, load_dataset, print_basic_stats
+
+    aggregator = DVMHStatsAggregator(args.config)
+    csv_path = Path(args.dataset) if args.dataset else Path(aggregator.output_path) / args.output
+    if not csv_path.exists():
+        logger.error(f"Датасет не найден: {csv_path}")
+        logger.info("Сначала выполните: python main.py pipeline")
+        return 1
+
+    plots_dir = Path(args.plots)
+    logger.info(f"Датасет: {csv_path}")
+    logger.info(f"Папка графиков: {plots_dir}")
+
+    dataset = load_dataset(csv_path)
+    print_basic_stats(dataset)
+    generate_plots(dataset, plots_dir)
+    logger.info(f"Графики сохранены в: {plots_dir.resolve()}")
+    return 0
+
+
 def mode_pipeline(args):
     """Режим полного пайплайна: агрегация + создание признаков"""
     logger = logging.getLogger(__name__)
@@ -375,6 +408,8 @@ def main():
             exit_code = mode_predict(args)
         elif args.mode == 'pipeline':
             exit_code = mode_pipeline(args)
+        elif args.mode == 'analyze':
+            exit_code = mode_analyze(args)
         else:
             logger.error(f"Неизвестный режим: {args.mode}")
             exit_code = 1

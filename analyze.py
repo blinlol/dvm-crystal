@@ -96,7 +96,7 @@ def generate_plots(df: pd.DataFrame, out_dir: Path) -> None:
 		ax.tick_params(axis="x", rotation=45)
 		save_plot(fig, out_dir, "time_by_program.png")
 
-	if "normalized_parallel_time" in df.columns:
+	if "normalized_parallel_time" in df.columns and df["normalized_parallel_time"].notna().any():
 		fig, ax = plt.subplots(figsize=(8, 5))
 		sns.histplot(df["normalized_parallel_time"].dropna(), bins=40, kde=True, ax=ax)
 		ax.set_title("Распределение normalized_parallel_time")

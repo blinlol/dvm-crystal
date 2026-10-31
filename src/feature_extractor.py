@@ -286,6 +286,58 @@ class DVMHFeatureSpaceCreator:
         features['oversubscription_factor'] = threads / self.dvmh_processors if threads > self.dvmh_processors else 1.0
         
         return features
+
+    def _params_group_key(self, params: Optional[Dict]) -> str:
+        """Стабильный ключ группы запусков с одинаковыми параметрами"""
+        return json.dumps(params or {}, sort_keys=True, ensure_ascii=False)
+
+    def _is_baseline_launch(self, grid: List[int], threads: int) -> bool:
+        """Запуск с одним процессом и одним потоком"""
+        launch_features = self.extract_launch_configuration_features(grid, threads)
+        return (
+            launch_features.get('launch_total_processors', 0) == 1
+            and launch_features.get('launch_threads', 0) == 1
+        )
+
+    def _baseline_time_for_group(self, launches: List[Dict], program_name: str, params_key: str) -> float:
+        candidates = []
+        for launch in launches:
+            launch_time = launch.get('total_time', None)
+            if (
+                self._is_baseline_launch(launch.get('grid', []), launch.get('threads', 0))
+                and launch_time is not None
+                and launch_time > 0
+            ):
+                candidates.append(launch_time)
+
+        if candidates:
+            return float(np.median(candidates))
+
+        self.logger.warning(
+            "Не найден валидный baseline запуск с 1 процессом и 1 потоком для %s, params=%s",
+            program_name,
+            params_key,
+        )
+        return np.nan
+
+    def _param_feature_values(self, params: Optional[Dict]) -> Dict[str, float]:
+        features = {}
+        for key, value in (params or {}).items():
+            if isinstance(value, bool):
+                numeric = 1.0 if value else 0.0
+            elif isinstance(value, (int, float)):
+                numeric = float(value)
+            else:
+                try:
+                    numeric = float(value)
+                except (TypeError, ValueError):
+                    continue
+            features[f'param_{key}'] = numeric
+        return features
+
+    def _format_launch_config(self, grid: List[int], threads: int, params: Optional[Dict]) -> str:
+        params_text = json.dumps(params or {}, sort_keys=True, ensure_ascii=False)
+        return f"grid={grid}_threads={threads}_params={params_text}"
     
     def calculate_speedup(self, baseline_time: Optional[float], parallel_time: Optional[float]) -> float:
         """
@@ -331,51 +383,31 @@ class DVMHFeatureSpaceCreator:
         if not launches:
             raise ValueError(f"No launch data found for program {program_name}")
         
-        rows = []
-
-        # Базовое время: запуск с 1 процессом и 1 потоком
-        baseline_candidates = []
+        grouped_launches: Dict[str, List[Dict]] = {}
         for launch in launches:
-            grid = launch.get('grid', [])
-            threads = launch.get('threads', 0)
-            launch_time = launch.get('total_time', None)
+            params_key = self._params_group_key(launch.get('params'))
+            grouped_launches.setdefault(params_key, []).append(launch)
 
-            launch_features = self.extract_launch_configuration_features(grid, threads)
-            is_baseline = (
-                launch_features.get('launch_total_processors', 0) == 1
-                and launch_features.get('launch_threads', 0) == 1
-            )
+        baselines = {
+            params_key: self._baseline_time_for_group(group, program_name, params_key)
+            for params_key, group in grouped_launches.items()
+        }
 
-            if is_baseline and launch_time is not None and launch_time > 0:
-                baseline_candidates.append(launch_time)
-
-        if baseline_candidates:
-            baseline_time = float(np.median(baseline_candidates))
-        else:
-            baseline_time = np.nan
-            self.logger.warning(
-                "Не найден валидный baseline запуск с 1 процессом и 1 потоком для %s",
-                program_name
-            )
-        
-        # Обрабатываем каждый запуск
+        rows = []
         for launch in launches:
             grid = launch['grid']
             threads = launch['threads']
             parallel_time = launch['total_time']
-            
-            # Создаем строку данных для этого запуска
+            params = launch.get('params') or {}
+            params_key = self._params_group_key(params)
+
             row = static_features.copy()
             row.update(self.extract_launch_configuration_features(grid, threads))
-            
-            # Добавляем целевые переменные
-            row['target_speedup'] = self.calculate_speedup(baseline_time, parallel_time)
+            row.update(self._param_feature_values(params))
+            row['target_speedup'] = self.calculate_speedup(baselines[params_key], parallel_time)
             row['parallel_execution_time'] = parallel_time
-            
-            # Добавляем метаданные
             row['program_name'] = program_name
-            row['launch_config'] = f"grid={grid}_threads={threads}"
-            
+            row['launch_config'] = self._format_launch_config(grid, threads, params)
             rows.append(row)
         
         return pd.DataFrame(rows)
@@ -407,6 +439,7 @@ class DVMHFeatureSpaceCreator:
         
         # Объединяем все датасеты
         final_df = pd.concat(all_datasets, ignore_index=True)
+        final_df = self._align_param_columns(final_df)
         
         # Добавляем дополнительные вычисляемые признаки
         final_df['normalized_parallel_time'] = np.where(
@@ -420,6 +453,19 @@ class DVMHFeatureSpaceCreator:
         
         self.logger.info(f"Датасет создан: {final_df.shape[0]} строк, {final_df.shape[1]} столбцов")
         return final_df
+
+    def _align_param_columns(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Одинаковый набор param_* для всех программ: отсутствующий параметр равен 0"""
+        param_cols = sorted(col for col in df.columns if col.startswith('param_'))
+        if not param_cols:
+            return df
+
+        aligned = df.copy()
+        aligned[param_cols] = aligned[param_cols].fillna(0)
+        ordered = [col for col in aligned.columns if col not in param_cols]
+        insert_at = ordered.index('target_speedup') if 'target_speedup' in ordered else len(ordered)
+        ordered[insert_at:insert_at] = param_cols
+        return aligned[ordered]
     
     def _validate_dataset(self, df: pd.DataFrame) -> None:
         """Валидация созданного датасета"""

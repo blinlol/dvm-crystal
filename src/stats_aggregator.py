@@ -43,7 +43,9 @@ class DVMHStatsAggregator:
 
         tokens = [token for token in param_dir[len("param_"):].split("_") if token]
         for token in tokens:
-            match = re.match(r"^([A-Za-z]+)([-\d\.]+)$", token)
+            # AN1=128 записывается как AN1128: индекс остаётся в имени, не в значении.
+            indexed = re.match(r"^((?:AN|BN)\d)(\d+)$", token)
+            match = indexed or re.match(r"^([A-Za-z]+)([-\d\.]+)$", token)
             if not match:
                 params[token] = True
                 continue
@@ -88,44 +90,79 @@ class DVMHStatsAggregator:
     
     def aggregate_all_statistics(self) -> Dict[str, Dict]:
         """
-        Агрегация всей статистики: покрытие + результаты запусков
+        Агрегация всей статистики: результаты запусков и покрытие, если оно есть
         
         Returns:
             Dict: Словарь с агрегированными данными по всем программам
         """
         self.logger.info("Начало агрегации статистики")
-        
-        # 1. Загружаем данные покрытия
-        coverage_programs = self._load_coverage_data()
-        if not coverage_programs:
-            self.logger.error("Не удалось загрузить данные покрытия")
+
+        coverage_by_name = self._index_coverage_by_program_name()
+        program_names = self._discover_result_programs()
+        if not program_names:
+            self.logger.error("Не найдены программы в директории результатов")
             return {}
-        
-        # 2. Обрабатываем каждую программу
+
         processed_programs = {}
         deleted_programs = []
-        
-        for program_key, program_data in coverage_programs.items():
+
+        for program_name in program_names:
             try:
-                processed_program = self._process_single_program(program_key, program_data)
+                processed_program = self._process_single_program(
+                    program_name,
+                    coverage_by_name.get(program_name),
+                )
                 if processed_program:
-                    # Используем только имя программы без размерности как ключ
-                    program_name = os.path.basename(program_key)
                     processed_programs[program_name] = processed_program
                 else:
-                    deleted_programs.append(program_key)
+                    deleted_programs.append(program_name)
             except Exception as e:
-                self.logger.error(f"Ошибка при обработке программы {program_key}: {str(e)}")
-                deleted_programs.append(program_key)
-        
-        # 3. Логируем результаты
+                self.logger.error(f"Ошибка при обработке программы {program_name}: {str(e)}")
+                deleted_programs.append(program_name)
+
         self.logger.info(f"Успешно обработано программ: {len(processed_programs)}")
         self.logger.info(f"Программы с ошибками: {len(deleted_programs)}")
-        
+        covered = sum(
+            1 for program in processed_programs.values() if self._program_has_coverage(program)
+        )
+        self.logger.info(f"Программ с данными покрытия: {covered}")
+
         if deleted_programs:
             self.logger.warning(f"Проблемные программы: {deleted_programs}")
-        
+
         return processed_programs
+
+    def _discover_result_programs(self) -> List[str]:
+        """Имена программ — непосредственные подкаталоги results_directory"""
+        if not os.path.isdir(self.results_path):
+            self.logger.error(f"Директория результатов не найдена: {self.results_path}")
+            return []
+
+        program_names = [
+            name for name in sorted(os.listdir(self.results_path))
+            if os.path.isdir(os.path.join(self.results_path, name))
+        ]
+        self.logger.info(f"Найдено программ в результатах: {len(program_names)}")
+        return program_names
+
+    def _index_coverage_by_program_name(self) -> Dict[str, Dict]:
+        """Индекс info.json по имени программы, включая путь размерность/имя"""
+        indexed = {}
+        for program_key, program_data in self._load_coverage_data().items():
+            program_name = os.path.basename(str(program_key).rstrip(os.sep))
+            if not program_name or program_name == '.':
+                continue
+            if program_name in indexed:
+                self.logger.warning(
+                    f"Несколько файлов покрытия для {program_name}, используется первый"
+                )
+                continue
+            indexed[program_name] = program_data
+        return indexed
+
+    def _program_has_coverage(self, program_data: Dict) -> bool:
+        program_info = program_data.get('program_info', {})
+        return any(key != 'launches' for key in program_info)
     
     def _load_coverage_data(self) -> Dict[str, Dict]:
         """Загрузка данных покрытия из файлов info.json"""
@@ -134,7 +171,7 @@ class DVMHStatsAggregator:
         programs = {}
         
         if not os.path.exists(self.cover_path):
-            self.logger.error(f"Директория покрытия не найдена: {self.cover_path}")
+            self.logger.warning(f"Директория покрытия не найдена: {self.cover_path}")
             return programs
 
         # Новая иерархия: рекурсивный поиск info.json внутри cover_directory
@@ -161,51 +198,58 @@ class DVMHStatsAggregator:
         self.logger.info(f"Загружено программ с данными покрытия: {len(programs)}")
         return programs
     
-    def _process_single_program(self, program_key: str, program_data: Dict) -> Optional[Dict]:
+    def _coverage_shell(self, program_name: str, program_data: Optional[object]) -> Dict:
+        """Покрытие программы или пустая оболочка, если info.json нет"""
+        if not program_data:
+            self.logger.info(f"Покрытие не найдено для {program_name}")
+            return {'cluster_info': {}, 'program_info': {}}
+
+        if not isinstance(program_data, list) or len(program_data) < 2:
+            self.logger.warning(f"Некорректный формат данных покрытия для {program_name}")
+            return {'cluster_info': {}, 'program_info': {}}
+
+        cluster_source = program_data[0] if isinstance(program_data[0], dict) else {}
+        info_source = program_data[1] if isinstance(program_data[1], dict) else {}
+        program_info = info_source.get('program_info', {}).copy()
+        program_info.pop('launch_grid', None)
+        return {
+            'cluster_info': cluster_source.get('cluster_info', {}),
+            'program_info': program_info,
+        }
+
+    def _extract_ppn(self, stat_file_path: str) -> Optional[int]:
+        """ppn из каталога запуска p<ppn>_t<threads>_<сетка>"""
+        launch_dir = os.path.basename(os.path.dirname(stat_file_path))
+        match = re.match(r'^p(\d+)_t\d+_', launch_dir)
+        if not match:
+            self.logger.warning(f"Не удалось извлечь ppn из каталога запуска: {launch_dir}")
+            return None
+        return int(match.group(1))
+
+    def _process_single_program(self, program_name: str, program_data: Optional[object]) -> Optional[Dict]:
         """
-        Обработка одной программы: объединение покрытия и результатов запусков
+        Обработка одной программы: результаты запусков и покрытие, если оно есть
         
         Args:
-            program_key: Ключ программы в формате "dim/program_name"
-            program_data: Данные покрытия программы
+            program_name: Имя программы, совпадающее с каталогом в results
+            program_data: Данные покрытия или None
             
         Returns:
             Dict или None: Обработанные данные программы
         """
-        self.logger.debug(f"Обработка программы: {program_key}")
-        
-        # Извлекаем информацию из данных покрытия
-        if len(program_data) < 2:
-            self.logger.error(f"Некорректный формат данных покрытия для {program_key}")
-            return None
-        
-        cluster_info = program_data[0].get('cluster_info', {})
-        program_info = program_data[1].get('program_info', {})
-        
-        # Удаляем launch_grid если есть (как в оригинальном коде)
-        if 'launch_grid' in program_info:
-            del program_info['launch_grid']
-        
-        # Создаем структуру обработанной программы
-        processed_program = {
-            'cluster_info': cluster_info,
-            'program_info': program_info.copy()
-        }
-        processed_program['program_info']['launches'] = []
-        
-        # Загружаем результаты запусков
-        program_name = os.path.basename(program_key)
-        results_root = os.path.join(self.results_path, program_name)
+        self.logger.debug(f"Обработка программы: {program_name}")
 
-        if not os.path.exists(results_root):
+        processed_program = self._coverage_shell(program_name, program_data)
+        processed_program['program_info']['launches'] = []
+
+        results_root = os.path.join(self.results_path, program_name)
+        if not os.path.isdir(results_root):
             self.logger.warning(
                 f"Директория с результатами не найдена для программы {program_name}: {results_root}"
             )
             return None
 
         self.logger.debug(f"Поиск результатов запусков в: {results_root}")
-
-        # Обрабатываем каждый запуск (рекурсивно ищем stat.txt)
 
         for root, _, files in os.walk(results_root):
             if 'stat.txt' not in files:
@@ -215,30 +259,36 @@ class DVMHStatsAggregator:
 
             try:
                 run_info = self._parse_run_statistics(run_stat_file)
-                if run_info:
-                    params = self._extract_params_from_path(run_stat_file, results_root)
-                    launch_data = {
-                        'grid': run_info['grid'],
-                        'threads': run_info['threads'],
-                        'total_time': run_info['total_time']
-                    }
-                    if params:
-                        launch_data['params'] = params
-                    processed_program['program_info']['launches'].append(launch_data)
-                    self.logger.debug(
-                        f"Добавлен запуск: grid={run_info['grid']}, threads={run_info['threads']}"
-                    )
+                if not run_info:
+                    continue
+
+                params = self._extract_params_from_path(run_stat_file, results_root)
+                launch_data = {
+                    'grid': run_info['grid'],
+                    'threads': run_info['threads'],
+                    'total_time': run_info['total_time'],
+                    'params': params,
+                }
+                ppn = self._extract_ppn(run_stat_file)
+                if ppn is not None:
+                    launch_data['ppn'] = ppn
+                processed_program['program_info']['launches'].append(launch_data)
+                self.logger.debug(
+                    f"Добавлен запуск: grid={run_info['grid']}, threads={run_info['threads']}, ppn={ppn}"
+                )
 
             except Exception as e:
                 self.logger.warning(f"Ошибка при обработке запуска {run_stat_file}: {str(e)}")
                 continue
-        
-        # Проверяем, что у нас есть необходимые данные
+
         if not processed_program['program_info']['launches']:
-            self.logger.warning(f"Не найдено параллельных запусков для {program_key}")
+            self.logger.warning(f"Не найдено параллельных запусков для {program_name}")
             return None
-        
-        self.logger.debug(f"Программа {program_key} обработана успешно. Запусков: {len(processed_program['program_info']['launches'])}")
+
+        self.logger.debug(
+            f"Программа {program_name} обработана успешно. "
+            f"Запусков: {len(processed_program['program_info']['launches'])}"
+        )
         return processed_program
     
     def _parse_run_statistics(self, stat_file_path: str) -> Optional[Dict]:
@@ -353,23 +403,20 @@ class DVMHStatsAggregator:
         """
         total_programs = len(data)
         total_launches = sum(len(prog['program_info']['launches']) for prog in data.values())
-        
-        # Статистика по размерностям
-        dimensions_stats = {}
+        programs_with_coverage = sum(1 for prog in data.values() if self._program_has_coverage(prog))
         programs_with_sequential_time = 0
-        
+
         for program_name, program_data in data.items():
-            # Подсчитываем программы с запуском на 1 потоке
             if any(launch.get('threads') == 1 for launch in program_data['program_info']['launches']):
                 programs_with_sequential_time += 1
-        
+
         report = {
             'total_programs': total_programs,
             'total_parallel_launches': total_launches,
             'programs_with_sequential_time': programs_with_sequential_time,
             'average_launches_per_program': total_launches / total_programs if total_programs > 0 else 0,
             'data_completeness': {
-                'coverage_data': total_programs,
+                'coverage_data': programs_with_coverage,
                 'parallel_results': sum(1 for prog in data.values() if prog['program_info']['launches']),
                 'sequential_timing': programs_with_sequential_time
             }

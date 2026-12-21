@@ -1,11 +1,19 @@
 import os
+import re
 import shutil
 import logging
 import datetime
 import glob
 import yaml
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Union
 from .utils import run_command
+
+DVTIME_STUB_NAME = "dvtime_stub.f"
+DVTIME_STUB_SOURCE = (
+    "      double precision function dvtime()\n"
+    "      dvtime = 0.d0\n"
+    "      end\n"
+)
 
 logger = logging.getLogger(__name__)
 
@@ -201,6 +209,27 @@ class DVMHDataCollector:
                 return False
         return True
     
+    def _source_needs_dvtime_stub(self, source_path: str) -> bool:
+        """Нужна заглушка, если исходник вызывает dvtime и не определяет её."""
+        with open(source_path, "r", encoding="utf-8", errors="replace") as source_file:
+            source = source_file.read()
+        has_call = re.search(r"\bdvtime\s*\(", source, re.IGNORECASE) is not None
+        has_definition = re.search(r"\bfunction\s+dvtime\b", source, re.IGNORECASE) is not None
+        return has_call and not has_definition
+
+    def _write_dvtime_stub(self, file_dir_path: str) -> None:
+        """Записать фиксированную заглушку dvtime рядом с копией исходника."""
+        stub_path = os.path.join(file_dir_path, DVTIME_STUB_NAME)
+        with open(stub_path, "w", encoding="utf-8") as stub_file:
+            stub_file.write(DVTIME_STUB_SOURCE)
+
+    def _command_failed(self, result: Union[object, tuple]) -> bool:
+        """Команда неуспешна при исключении или ненулевом коде возврата."""
+        if isinstance(result, tuple):
+            return True
+        returncode = getattr(result, "returncode", None)
+        return returncode is None or returncode != 0
+
     def _execute_processing_pipeline(self, file_dir_path: str, dest_file: str, 
                                    file_name: str, filename: str, output_log_file: str) -> bool:
         """Выполнение основного пайплайна обработки"""
@@ -208,10 +237,14 @@ class DVMHDataCollector:
         # 1. Компиляция с профилированием
         source_basename = os.path.basename(dest_file)
         executable_name = file_name
-        compile_cmd = f'gfortran {self.compiler_flags} "{source_basename}" -o "{executable_name}"'
+        compile_sources = f'"{source_basename}"'
+        if self._source_needs_dvtime_stub(dest_file):
+            self._write_dvtime_stub(file_dir_path)
+            compile_sources += f' "{DVTIME_STUB_NAME}"'
+        compile_cmd = f'gfortran {self.compiler_flags} {compile_sources} -o "{executable_name}"'
         
         result = run_command(compile_cmd, check=False, output_file=output_log_file, cwd=file_dir_path)
-        if result is False:
+        if self._command_failed(result):
             self.logger.error(f"Ошибка компиляции для {filename}")
             return False
         

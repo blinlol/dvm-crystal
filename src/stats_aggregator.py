@@ -28,9 +28,22 @@ class DVMHStatsAggregator:
         self.results_path = aggregation_config.get('results_directory', "./data/parallel_results")
         self.output_path = aggregation_config.get('output_directory', "./data/processed")
         
-        # Регулярные выражения для парсинга файлов статистики
+        # Регулярные выражения для парсинга файлов статистики.
+        # Total time — сумма по процессорам, Threads amount — потоки всей системы.
+        # Для ускорения нужны Execution time и потоки на процесс из первого блока.
         self.processor_pattern = r'Processor system=(.+)'
+        self.main_block_pattern = (
+            r'--- The main characteristics ---\s*\n(.*?)--- The comparative'
+        )
+        # LEVEL>0 — явный INTERVAL вокруг измеряемого фрагмента.
+        # Внешний интервал программы остаётся LEVEL=0 и включает всё подряд.
+        self.interval_block_pattern = (
+            r'INTERVAL\s+\([^)]*\)\s+LEVEL=(\d+).*?'
+            r'--- The main characteristics ---\s*\n(.*?)--- The comparative'
+        )
+        self.execution_time_pattern = r'Execution time\s+([\d.]+)'
         self.threads_pattern = r'Threads amount\s+(\d+)'
+        self.processors_pattern = r'Processors\s+(\d+)'
         self.time_pattern = r'Total time\s+([\d.]+)'
         
         self.logger.info("DVMHStatsAggregator инициализирован")
@@ -266,6 +279,7 @@ class DVMHStatsAggregator:
                 launch_data = {
                     'grid': run_info['grid'],
                     'threads': run_info['threads'],
+                    'execution_time': run_info['execution_time'],
                     'total_time': run_info['total_time'],
                     'params': params,
                 }
@@ -299,7 +313,7 @@ class DVMHStatsAggregator:
             stat_file_path: Путь к файлу stat.txt
             
         Returns:
-            Dict или None: Информация о запуске
+            Dict или None: Сетка, потоки на процесс, Execution time и сырой Total time
         """
         if not os.path.exists(stat_file_path):
             self.logger.debug(f"Файл статистики не найден: {stat_file_path}")
@@ -309,31 +323,72 @@ class DVMHStatsAggregator:
             with open(stat_file_path, 'r', encoding='utf-8') as f:
                 content = f.read()
             
-            # Извлекаем данные с помощью регулярных выражений
+            # Сетка процессоров — из заголовка. Время — из вложенного INTERVAL,
+            # если он есть, иначе из внешнего блока main characteristics.
             processor_match = re.search(self.processor_pattern, content)
-            threads_match = re.search(self.threads_pattern, content)
-            time_match = re.search(self.time_pattern, content)
-            
-            if not all([processor_match, threads_match, time_match]):
+            main_block = self._select_main_block(content)
+            if not processor_match or main_block is None:
                 self.logger.warning(f"Не все данные найдены в файле: {stat_file_path}")
                 return None
-            
-            processor_system = processor_match.group(1)
-            threads_amount = int(threads_match.group(1))
-            total_time = float(time_match.group(1))
-            
-            # Парсим grid из processor_system
+            execution_match = re.search(self.execution_time_pattern, main_block)
+            threads_match = re.search(self.threads_pattern, main_block)
+            processors_match = re.search(self.processors_pattern, main_block)
+            time_match = re.search(self.time_pattern, main_block)
+
+            if not all([execution_match, threads_match, processors_match, time_match]):
+                self.logger.warning(f"Не все данные найдены в файле: {stat_file_path}")
+                return None
+
+            processor_system = processor_match.group(1).strip()
             grid = list(map(int, processor_system.split('*')))
-            
+            processor_count = 1
+            for size in grid:
+                processor_count *= size
+
+            reported_processors = int(processors_match.group(1))
+            if reported_processors != processor_count:
+                self.logger.warning(
+                    f"Число процессоров {reported_processors} не совпадает с сеткой "
+                    f"{processor_system} в файле: {stat_file_path}"
+                )
+                return None
+
+            threads_amount = int(threads_match.group(1))
+            if processor_count == 0 or threads_amount % processor_count != 0:
+                self.logger.warning(
+                    f"Threads amount {threads_amount} не делится на число процессоров "
+                    f"{processor_count} в файле: {stat_file_path}"
+                )
+                return None
+
             return {
                 'grid': grid,
-                'threads': threads_amount,
-                'total_time': total_time
+                'threads': threads_amount // processor_count,
+                'execution_time': float(execution_match.group(1)),
+                'total_time': float(time_match.group(1)),
             }
             
         except (IOError, ValueError, AttributeError) as e:
             self.logger.error(f"Ошибка при парсинге файла {stat_file_path}: {str(e)}")
             return None
+
+    def _select_main_block(self, content: str) -> Optional[str]:
+        """Блок main characteristics, по которому считается ускорение.
+
+        Первый интервал с LEVEL>0 — это явно отмеченный фрагмент. Если таких
+        нет, остаётся внешний интервал программы.
+        """
+        intervals = list(re.finditer(self.interval_block_pattern, content, re.S))
+        for interval in intervals:
+            if int(interval.group(1)) > 0:
+                return interval.group(2)
+        if intervals:
+            return intervals[0].group(2)
+
+        main_match = re.search(self.main_block_pattern, content, re.S)
+        if not main_match:
+            return None
+        return main_match.group(1)
     
     def save_aggregated_data(self, data: Dict[str, Dict], filename: str = "aggregated_data.json") -> bool:
         """

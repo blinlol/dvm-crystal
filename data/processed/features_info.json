@@ -1,6 +1,6 @@
 {
-  "total_features": 61,
-  "numeric_features": 57,
+  "total_features": 74,
+  "numeric_features": 70,
   "categorical_features": 4,
   "feature_list": [
     "sequential_execution_time",
@@ -59,6 +59,19 @@
     "is_power_of_two_grid",
     "potential_contention",
     "oversubscription_factor",
+    "param_AN1",
+    "param_AN2",
+    "param_AN3",
+    "param_AN4",
+    "param_BN1",
+    "param_BN2",
+    "param_BN3",
+    "param_BN4",
+    "param_ITMAX",
+    "param_K",
+    "param_L",
+    "param_M",
+    "param_N",
     "target_speedup",
     "parallel_execution_time",
     "program_name",
@@ -122,6 +135,19 @@
     "is_power_of_two_grid": "int64",
     "potential_contention": "int64",
     "oversubscription_factor": "float64",
+    "param_AN1": "float64",
+    "param_AN2": "float64",
+    "param_AN3": "float64",
+    "param_AN4": "float64",
+    "param_BN1": "float64",
+    "param_BN2": "float64",
+    "param_BN3": "float64",
+    "param_BN4": "float64",
+    "param_ITMAX": "float64",
+    "param_K": "float64",
+    "param_L": "float64",
+    "param_M": "float64",
+    "param_N": "float64",
     "target_speedup": "float64",
     "parallel_execution_time": "float64",
     "program_name": "object",
@@ -129,9 +155,9 @@
     "normalized_parallel_time": "float64"
   },
   "dataset_shape": [
-    81,
-    61
+    2027,
+    74
   ],
-  "programs_count": 7,
-  "launches_count": 81
+  "programs_count": 16,
+  "launches_count": 2027
 }

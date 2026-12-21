@@ -92,8 +92,8 @@ class DVMHFeatureSpaceCreator:
                         'avg_array_dimension']:
                 features[key] = 0
         
-        # Анализ директив
-        directives = program_info.get('directives', {})
+        # Анализ директив. В info.json поле бывает null, тогда .get отдаёт None.
+        directives = program_info.get('directives') or {}
         
         # Shadow renew директивы
         shadow_renew_count = 0
@@ -254,7 +254,7 @@ class DVMHFeatureSpaceCreator:
         
         Args:
             grid: Размерности сетки процессоров
-            threads: Количество нитей
+            threads: Потоки на один процесс сетки
             
         Returns:
             Dict: Признаки конфигурации запуска
@@ -302,7 +302,7 @@ class DVMHFeatureSpaceCreator:
     def _baseline_time_for_group(self, launches: List[Dict], program_name: str, params_key: str) -> float:
         candidates = []
         for launch in launches:
-            launch_time = launch.get('total_time', None)
+            launch_time = launch.get('execution_time', None)
             if (
                 self._is_baseline_launch(launch.get('grid', []), launch.get('threads', 0))
                 and launch_time is not None
@@ -397,7 +397,7 @@ class DVMHFeatureSpaceCreator:
         for launch in launches:
             grid = launch['grid']
             threads = launch['threads']
-            parallel_time = launch['total_time']
+            parallel_time = launch['execution_time']
             params = launch.get('params') or {}
             params_key = self._params_group_key(params)
 

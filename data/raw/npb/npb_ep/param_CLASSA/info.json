@@ -1,0 +1,151 @@
+[
+  {
+    "cluster_info": {
+      "cores_per_node": 0,
+      "memory_per_node_gb": 0,
+      "network_bandwidth_gbps": 0,
+      "network_latency_ms": 0,
+      "num_nodes": 0,
+      "threads_per_node": 0
+    }
+  },
+  {
+    "program_info": {
+      "arrays_info": [
+        {
+          "dimensions": [
+            131072
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_0_x"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_0_start"
+        },
+        {
+          "dimensions": [
+            10
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_1_q"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_1_elapsed"
+        },
+        {
+          "dimensions": [
+            10000
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_2_qq"
+        },
+        {
+          "dimensions": [
+            3
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_71_dum"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_437_y"
+        },
+        {
+          "declaration": {
+            "file": "ep.f",
+            "line": 91
+          },
+          "dimension_bounds": [
+            "nn"
+          ],
+          "dimensions": [
+            4096
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "tem"
+        }
+      ],
+      "average_parallel_line_executions": 117946046.48484848,
+      "directives": {
+        "across": [],
+        "align": [],
+        "distribute": [
+          {
+            "array_id": 7,
+            "distribution_spec": [
+              "BLOCK"
+            ],
+            "line": 92
+          }
+        ],
+        "parallel": [
+          {
+            "acrosses": [],
+            "computational_intensity": 35.5,
+            "iterations_count": [
+              4097
+            ],
+            "line": 167,
+            "loops_count": 1,
+            "reductions": [
+              0,
+              1,
+              2
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          }
+        ],
+        "realign": [],
+        "redistribute": [],
+        "reduction": [
+          {
+            "elements_count": 1,
+            "line": 167,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 167,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 167,
+            "operation": "sum",
+            "reduction_type": "ARRAY",
+            "size_bytes": 8
+          }
+        ],
+        "remote_access": [],
+        "shadow_renew": []
+      },
+      "launch_grid": {
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "total_processes": 0
+      },
+      "parallel_execution_fraction": 0.3972011311836305,
+      "sequential_execution_time_sec": 0.0
+    }
+  }
+]

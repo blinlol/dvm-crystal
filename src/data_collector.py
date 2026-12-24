@@ -4,8 +4,12 @@ import shutil
 import logging
 import datetime
 import glob
+from pathlib import Path
 import yaml
 from typing import List, Dict, Optional, Union
+from .npb_collector import NpbCoverageCollector
+from .npb_params import NPB_DIRECTORY
+from .npb_sapfor import build_npb_sapfor
 from .utils import run_command
 
 DVTIME_STUB_NAME = "dvtime_stub.f"
@@ -38,6 +42,8 @@ class DVMHDataCollector:
         self.temp_patterns = collection_cfg.get('temp_file_patterns', ['*.gcda', '*.gcno', '*.gcov', '*.dep', '*.proj', '*.mod'])
         self.preserved_files = collection_cfg.get('preserved_files', ['info.json', '*_output.log', '*.gcov'])
         self.sapfor_path = collection_cfg.get('sapfor_executable', '../SAPFOR/_bin/Release/Sapfor_F.exe')
+        self.npb_manifest = collection_cfg.get('npb_manifest', '../dvm-crystal-data/configs/npb.yaml')
+        self.npb_sapfor_source = collection_cfg.get('npb_sapfor_source')
         
         self.logger.info("DVMHDataCollector инициализирован")
     
@@ -61,6 +67,11 @@ class DVMHDataCollector:
                 }
             }
     
+    @staticmethod
+    def is_npb_source(source_dir: str | Path) -> bool:
+        source = Path(source_dir)
+        return (source / 'Makefile').is_file() and (source / 'sys' / 'make.common').is_file()
+
     def process_all_programs(self, source_dir: str, results_dir: str) -> bool:
         """
         Обработка всех программ из исходной директории
@@ -86,21 +97,43 @@ class DVMHDataCollector:
         
         success_count = 0
         total_count = 0
+        npb_complete = True
+        only_npb = self.is_npb_source(source_dir)
+        npb_source = Path(source_dir) if only_npb else Path(source_dir) / NPB_DIRECTORY
+        has_npb = self.is_npb_source(npb_source)
         
         # Определяем список размерностей (или просто подпапок) для обработки
-        dimensions = self.dimensions or self._discover_dimensions(source_dir)
+        dimensions = [] if only_npb else self.dimensions or self._discover_dimensions(source_dir)
 
         # Обрабатываем каждую размерность/подпапку
         for dim in dimensions:
+            if has_npb and dim == NPB_DIRECTORY:
+                continue
             dim_success, dim_total = self._process_dimension(source_dir, results_dir, dim)
             success_count += dim_success
             total_count += dim_total
         
         # Очищаем временные файлы
-        self._cleanup_temp_files()
+        if not only_npb:
+            self._cleanup_temp_files()
+        if has_npb:
+            sapfor = self.sapfor_path
+            if self.npb_sapfor_source:
+                try:
+                    sapfor = str(build_npb_sapfor(Path(self.npb_sapfor_source)))
+                except (OSError, ValueError, RuntimeError) as error:
+                    self.logger.error("Не удалось собрать SAPFOR для NPB: %s", error)
+                    return False
+            npb_collector = NpbCoverageCollector(sapfor, self.compiler_flags)
+            npb_success, npb_total = npb_collector.collect(
+                npb_source, Path(results_dir) / NPB_DIRECTORY, self.npb_manifest
+            )
+            success_count += npb_success
+            total_count += npb_total
+            npb_complete = npb_success == npb_total
         
         self.logger.info(f"Обработка завершена. Успешно: {success_count}/{total_count}")
-        return success_count > 0
+        return success_count > 0 and npb_complete
     
     def _process_dimension(self, source_dir: str, results_dir: str, dim: str) -> tuple:
         """
@@ -328,6 +361,8 @@ class DVMHDataCollector:
         for root, dirs, files in os.walk(results_dir):
             # Пропускаем корневую директорию
             if root == results_dir:
+                if NPB_DIRECTORY in dirs:
+                    dirs.remove(NPB_DIRECTORY)
                 continue
             
             # Проверяем каждый файл
@@ -366,7 +401,11 @@ class DVMHDataCollector:
         # Перебираем все поддиректории в results
         for root, dirs, files in os.walk(results_dir):
             # Пропускаем корневую директорию и директории верхнего уровня (1d, 2d, 3d, 4d)
-            if root == results_dir or os.path.dirname(root) == results_dir:
+            if root == results_dir:
+                if NPB_DIRECTORY in dirs:
+                    dirs.remove(NPB_DIRECTORY)
+                continue
+            if os.path.dirname(root) == results_dir:
                 continue
             
             # Проверяем наличие info.json

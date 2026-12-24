@@ -1,0 +1,4012 @@
+[
+  {
+    "cluster_info": {
+      "cores_per_node": 0,
+      "memory_per_node_gb": 0,
+      "network_bandwidth_gbps": 0,
+      "network_latency_ms": 0,
+      "num_nodes": 0,
+      "threads_per_node": 0
+    }
+  },
+  {
+    "program_info": {
+      "arrays_info": [
+        {
+          "dimensions": [
+            5,
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_0_u"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_0_start"
+        },
+        {
+          "dimensions": [
+            28
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_0_cv"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_0_tmp_block"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_1_us"
+        },
+        {
+          "dimensions": [
+            3
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1_grid_points"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_1_elapsed"
+        },
+        {
+          "dimensions": [
+            28
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_1_cuf"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_1_b_inverse"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_2_vs"
+        },
+        {
+          "dimensions": [
+            28
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_2_q"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_2_tmp_vec"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_3_ws"
+        },
+        {
+          "dimensions": [
+            28,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_3_ue"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_4_qs"
+        },
+        {
+          "dimensions": [
+            28,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_4_buf"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_5_rho_i"
+        },
+        {
+          "dimensions": [
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_6_square"
+        },
+        {
+          "dimensions": [
+            5,
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_7_rhs"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_7_rhs_"
+        },
+        {
+          "dimensions": [
+            5,
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_8_forcing"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            25,
+            25,
+            25
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_9_lhs__"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f11_9_dtemp"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xce"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xcedif"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xceref"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xcr"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xcrdif"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_9_xcrref"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_11_rms"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_11_u_exact"
+        },
+        {
+          "dimensions": [
+            5,
+            3,
+            2
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_11_pface"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_11_temp"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_12_dtemp"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_15_buf_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_15_cuf_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_15_q_"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_15_ue_"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            3
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_18_lhs_"
+        },
+        {
+          "dimensions": [
+            4,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_18_u_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_19_rhs_"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            3
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_20_lhs_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_20_rhs_"
+        },
+        {
+          "dimensions": [
+            4,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_20_u_"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            3
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_20_lhs_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_20_rhs_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_20_rhsp_"
+        },
+        {
+          "dimensions": [
+            4,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_20_u_"
+        },
+        {
+          "dimensions": [
+            5,
+            13
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_26_ce"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_76_rms"
+        }
+      ],
+      "average_parallel_line_executions": 2015212.595423817,
+      "directives": {
+        "across": [],
+        "align": [
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 16,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 102,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 17,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 103,
+            "rules": [
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                1
+              ]
+            ],
+            "source_array_id": 21,
+            "source_subscripts": [
+              "*",
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 0,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 104,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 18,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 105,
+            "rules": [
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 20,
+            "source_subscripts": [
+              "*",
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 4,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          }
+        ],
+        "distribute": [
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          },
+          {
+            "array_id": 4,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 101
+          }
+        ],
+        "parallel": [
+          {
+            "acrosses": [],
+            "computational_intensity": 1.3636363636363635,
+            "iterations_count": [
+              -25,
+              24,
+              24
+            ],
+            "line": 23,
+            "loops_count": 3,
+            "reductions": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.6666666666666666,
+            "iterations_count": [
+              23,
+              22,
+              22
+            ],
+            "line": 84,
+            "loops_count": 3,
+            "reductions": [
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.92,
+            "iterations_count": [
+              25,
+              24,
+              24
+            ],
+            "line": 11,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.029850746268657,
+            "iterations_count": [
+              0,
+              22,
+              22
+            ],
+            "line": 34,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 5.0,
+            "iterations_count": [
+              25,
+              24,
+              24
+            ],
+            "line": 19,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5114503816793894,
+            "iterations_count": [
+              0,
+              22,
+              22
+            ],
+            "line": 33,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5114503816793894,
+            "iterations_count": [
+              1,
+              22,
+              22
+            ],
+            "line": 120,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5114503816793894,
+            "iterations_count": [
+              1,
+              22,
+              22
+            ],
+            "line": 207,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 3.5,
+            "iterations_count": [
+              1,
+              22,
+              22
+            ],
+            "line": 294,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 5.0,
+            "iterations_count": [
+              25,
+              24,
+              24
+            ],
+            "line": 24,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.4011627906976742,
+            "iterations_count": [
+              1,
+              24,
+              24
+            ],
+            "line": 35,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.046886446886447,
+            "iterations_count": [
+              23,
+              22
+            ],
+            "line": 36,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0425219941348973,
+            "iterations_count": [
+              23,
+              22
+            ],
+            "line": 31,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0408460977388767,
+            "iterations_count": [
+              23,
+              22
+            ],
+            "line": 29,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          }
+        ],
+        "realign": [],
+        "redistribute": [],
+        "reduction": [
+          {
+            "elements_count": 1,
+            "line": 23,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 23,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 23,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 23,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 23,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 84,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 84,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 84,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 84,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 84,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          }
+        ],
+        "remote_access": [],
+        "shadow_renew": []
+      },
+      "launch_grid": {
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "total_processes": 0
+      },
+      "parallel_execution_fraction": 0.9999923329480935,
+      "sequential_execution_time_sec": 0.0
+    }
+  }
+]

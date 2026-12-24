@@ -2,8 +2,12 @@ import os
 import json
 import re
 import logging
+from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 import yaml
+from .npb_params import (
+    NPB_COVERAGE_FILE, NPB_DIRECTORY, is_npb_program, normalize_npb_params, npb_param_dir,
+)
 from .utils import run_command
 
 logger = logging.getLogger(__name__)
@@ -48,7 +52,7 @@ class DVMHStatsAggregator:
         
         self.logger.info("DVMHStatsAggregator инициализирован")
 
-    def _parse_param_dir(self, param_dir: str) -> Dict[str, object]:
+    def _parse_param_dir(self, param_dir: str, npb: bool = False) -> Dict[str, object]:
         """Парсинг параметров из имени директории param_*"""
         params = {}
         if not param_dir.startswith("param_"):
@@ -71,14 +75,14 @@ class DVMHStatsAggregator:
                 except ValueError:
                     value = value_str
             params[key] = value
-        return params
+        return normalize_npb_params(params) if npb else params
 
-    def _extract_params_from_path(self, stat_file_path: str, program_results_root: str) -> Dict[str, object]:
+    def _extract_params_from_path(self, stat_file_path: str, program_results_root: str, npb: bool = False) -> Dict[str, object]:
         """Извлекает параметры из части пути, содержащей директорию param_*"""
         rel_path = os.path.relpath(os.path.dirname(stat_file_path), program_results_root)
         for part in rel_path.split(os.sep):
             if part.startswith("param_"):
-                return self._parse_param_dir(part)
+                return self._parse_param_dir(part, npb)
         return {}
     
     def _load_config(self, config_path: str) -> Dict:
@@ -174,6 +178,8 @@ class DVMHStatsAggregator:
         return indexed
 
     def _program_has_coverage(self, program_data: Dict) -> bool:
+        if 'coverage_by_params' in program_data:
+            return any(case['gcov'] == 'ok' for case in program_data['coverage_by_params'].values())
         program_info = program_data.get('program_info', {})
         return any(key != 'launches' for key in program_info)
     
@@ -188,7 +194,9 @@ class DVMHStatsAggregator:
             return programs
 
         # Новая иерархия: рекурсивный поиск info.json внутри cover_directory
-        for root, _, files in os.walk(self.cover_path):
+        for root, directories, files in os.walk(self.cover_path):
+            if root == os.fspath(self.cover_path) and NPB_DIRECTORY in directories:
+                directories.remove(NPB_DIRECTORY)
             if 'info.json' not in files:
                 continue
 
@@ -230,6 +238,40 @@ class DVMHStatsAggregator:
             'program_info': program_info,
         }
 
+    def _load_npb_coverage(self, program_name: str, param_dir: str) -> Dict:
+        case_dir = Path(self.cover_path) / NPB_DIRECTORY / program_name / param_dir
+        try:
+            with (case_dir / NPB_COVERAGE_FILE).open(encoding='utf-8') as file:
+                coverage = json.load(file)
+            if not isinstance(coverage, dict) or 'gcov' not in coverage or 'sapfor' not in coverage:
+                raise ValueError("нет статусов gcov и SAPFOR")
+        except FileNotFoundError:
+            return {'gcov': 'missing', 'sapfor': 'missing'}
+        except (OSError, ValueError) as error:
+            self.logger.warning("Ошибка чтения покрытия NPB из %s: %s", case_dir, error)
+            return {'gcov': 'failed', 'sapfor': 'missing'}
+
+        if coverage['gcov'] == 'ok':
+            executed = coverage.get('executed_lines')
+            executable = coverage.get('executable_lines')
+            if not isinstance(executed, int) or not isinstance(executable, int) or not (
+                executable > 0 and 0 <= executed <= executable
+            ):
+                self.logger.warning("Некорректные счётчики gcov в %s", case_dir)
+                coverage['gcov'] = 'failed'
+
+        if coverage['sapfor'] == 'ok':
+            try:
+                with (case_dir / 'info.json').open(encoding='utf-8') as file:
+                    info = self._coverage_shell(program_name, json.load(file))
+                if not info['program_info']:
+                    raise ValueError("нет program_info")
+                coverage.update(info)
+            except (OSError, ValueError, AttributeError, TypeError) as error:
+                self.logger.warning("Ошибка чтения отчёта SAPFOR из %s: %s", case_dir, error)
+                coverage['sapfor'] = 'failed'
+        return coverage
+
     def _extract_ppn(self, stat_file_path: str) -> Optional[int]:
         """ppn из каталога запуска p<ppn>_t<threads>_<сетка>"""
         launch_dir = os.path.basename(os.path.dirname(stat_file_path))
@@ -252,7 +294,16 @@ class DVMHStatsAggregator:
         """
         self.logger.debug(f"Обработка программы: {program_name}")
 
-        processed_program = self._coverage_shell(program_name, program_data)
+        npb = is_npb_program(program_name)
+        if npb:
+            coverage_by_params = {}
+            processed_program = {
+                'cluster_info': {},
+                'program_info': {},
+                'coverage_by_params': coverage_by_params,
+            }
+        else:
+            processed_program = self._coverage_shell(program_name, program_data)
         processed_program['program_info']['launches'] = []
 
         results_root = os.path.join(self.results_path, program_name)
@@ -271,11 +322,11 @@ class DVMHStatsAggregator:
             run_stat_file = os.path.join(root, 'stat.txt')
 
             try:
-                run_info = self._parse_run_statistics(run_stat_file)
+                run_info = self._parse_run_statistics(run_stat_file, whole_program=npb)
                 if not run_info:
                     continue
 
-                params = self._extract_params_from_path(run_stat_file, results_root)
+                params = self._extract_params_from_path(run_stat_file, results_root, npb)
                 launch_data = {
                     'grid': run_info['grid'],
                     'threads': run_info['threads'],
@@ -287,6 +338,10 @@ class DVMHStatsAggregator:
                 if ppn is not None:
                     launch_data['ppn'] = ppn
                 processed_program['program_info']['launches'].append(launch_data)
+                if npb:
+                    param_dir = npb_param_dir(params)
+                    if param_dir not in coverage_by_params:
+                        coverage_by_params[param_dir] = self._load_npb_coverage(program_name, param_dir)
                 self.logger.debug(
                     f"Добавлен запуск: grid={run_info['grid']}, threads={run_info['threads']}, ppn={ppn}"
                 )
@@ -305,7 +360,7 @@ class DVMHStatsAggregator:
         )
         return processed_program
     
-    def _parse_run_statistics(self, stat_file_path: str) -> Optional[Dict]:
+    def _parse_run_statistics(self, stat_file_path: str, whole_program: bool = False) -> Optional[Dict]:
         """
         Парсинг файла статистики одного запуска
         
@@ -326,7 +381,7 @@ class DVMHStatsAggregator:
             # Сетка процессоров — из заголовка. Время — из вложенного INTERVAL,
             # если он есть, иначе из внешнего блока main characteristics.
             processor_match = re.search(self.processor_pattern, content)
-            main_block = self._select_main_block(content)
+            main_block = self._select_main_block(content, whole_program)
             if not processor_match or main_block is None:
                 self.logger.warning(f"Не все данные найдены в файле: {stat_file_path}")
                 return None
@@ -372,12 +427,20 @@ class DVMHStatsAggregator:
             self.logger.error(f"Ошибка при парсинге файла {stat_file_path}: {str(e)}")
             return None
 
-    def _select_main_block(self, content: str) -> Optional[str]:
+    def _select_main_block(self, content: str, whole_program: bool = False) -> Optional[str]:
         """Блок main characteristics, по которому считается ускорение.
 
-        Первый интервал с LEVEL>0 — это явно отмеченный фрагмент. Если таких
-        нет, остаётся внешний интервал программы.
+        Для NPB нужен внешний интервал. Остальные программы используют первый
+        явно отмеченный фрагмент с LEVEL>0 или внешний интервал.
         """
+        if whole_program:
+            interval = re.search(
+                r'^INTERVAL[^\n]*\bLEVEL=0\b[^\n]*\n(.*?)(?=^INTERVAL\b|\Z)',
+                content, re.M | re.S,
+            )
+            main_match = re.search(self.main_block_pattern, interval[1], re.S) if interval else None
+            return main_match[1] if main_match else None
+
         intervals = list(re.finditer(self.interval_block_pattern, content, re.S))
         for interval in intervals:
             if int(interval.group(1)) > 0:

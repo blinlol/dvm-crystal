@@ -1,0 +1,5933 @@
+[
+  {
+    "cluster_info": {
+      "cores_per_node": 0,
+      "memory_per_node_gb": 0,
+      "network_bandwidth_gbps": 0,
+      "network_latency_ms": 0,
+      "num_nodes": 0,
+      "threads_per_node": 0
+    }
+  },
+  {
+    "program_info": {
+      "arrays_info": [
+        {
+          "dimensions": [
+            5,
+            13
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_0_ce"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_0_a"
+        },
+        {
+          "dimensions": [
+            5,
+            13,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_0_u"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_0_start"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_1_b"
+        },
+        {
+          "dimensions": [
+            5,
+            13,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1_rsd"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f5_1_elapsed"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_2_c"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_2_tolrsd"
+        },
+        {
+          "dimensions": [
+            5,
+            13,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_2_frct"
+        },
+        {
+          "dimensions": [
+            5,
+            5,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_3_d"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_3_rsdnm"
+        },
+        {
+          "dimensions": [
+            5,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_3_flux"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_4_errnm"
+        },
+        {
+          "dimensions": [
+            12,
+            12,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_4_qs"
+        },
+        {
+          "dimensions": [
+            13,
+            13,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_5_rho_i"
+        },
+        {
+          "dimensions": [
+            5,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_23_rtmp"
+        },
+        {
+          "dimensions": [
+            6,
+            12
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_23_utmp"
+        },
+        {
+          "dimensions": [
+            5,
+            3
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_31_flu"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_41_xce"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_41_xcr"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_42_sum"
+        },
+        {
+          "dimensions": [
+            5,
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_42_v"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_42_xcedif"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_42_xceref"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_42_xcrdif"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f4_42_xcrref"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_44_temp1"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f8_44_temp2"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_46_u000ijk"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_47_u000ijk"
+        },
+        {
+          "dimensions": [
+            14,
+            14
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_47_phi1"
+        },
+        {
+          "dimensions": [
+            14,
+            14
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_47_phi2"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_1jk"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_i1k"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_ij1"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_ijnz"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_iny0k"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_49_ue_nx0jk"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_69_a_"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_69_b_"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_69_c_"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_69_d_"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_69_tv"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_70_delunm"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_70_rs"
+        },
+        {
+          "dimensions": [
+            11
+          ],
+          "element_size_bytes": 8,
+          "name": "f11_88_trecs"
+        },
+        {
+          "dimensions": [
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_94_tv__15"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_95_tmat"
+        },
+        {
+          "dimensions": [
+            5,
+            5
+          ],
+          "element_size_bytes": 8,
+          "name": "f6_119_tmat__39"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "l2norm.f",
+            "line": 30
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:163",
+            "0:163",
+            "(-(1)):163"
+          ],
+          "dimensions": [
+            6,
+            164,
+            164,
+            165
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "l2norm.f",
+            "line": 31
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:163",
+            "0:163",
+            "(-(1)):163"
+          ],
+          "dimensions": [
+            6,
+            164,
+            164,
+            165
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "l2norm.f",
+            "line": 32
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:163",
+            "0:163",
+            "(-(1)):163"
+          ],
+          "dimensions": [
+            6,
+            164,
+            164,
+            165
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "l2norm.f",
+            "line": 33
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:163",
+            "0:163",
+            "(-(1)):163"
+          ],
+          "dimensions": [
+            6,
+            164,
+            164,
+            165
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "l2norm.f",
+            "line": 34
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:163",
+            "0:163",
+            "(-(1)):163"
+          ],
+          "dimensions": [
+            6,
+            164,
+            164,
+            165
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 99
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r1"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 98
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 100
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r2"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 101
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r3"
+        },
+        {
+          "declaration": {
+            "file": "applu.incl",
+            "line": 102
+          },
+          "dimension_bounds": [
+            "1:6",
+            "0:is + 1",
+            "0:js + 1",
+            "0:ks + 1"
+          ],
+          "dimensions": [
+            6,
+            15,
+            15,
+            14
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "dvmh_temp0_r0"
+        }
+      ],
+      "average_parallel_line_executions": 43965.87553041019,
+      "directives": {
+        "across": [
+          {
+            "array_id": 5,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 189,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 5,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 437,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                1
+              ],
+              [
+                3,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "align": [
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 50,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 50,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 50,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 50,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 50,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 60,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 60,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 60,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 60,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 60,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 65,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 65,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 65,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 65,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 65,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 75,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 75,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 75,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 75,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 75,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 44,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "source_array_id": 31,
+            "source_subscripts": [
+              "iex1",
+              "iex2"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "*",
+              "iex2"
+            ]
+          },
+          {
+            "line": 45,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "source_array_id": 32,
+            "source_subscripts": [
+              "iex1",
+              "iex2"
+            ],
+            "target_array_id": 76,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "*",
+              "iex2"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 81,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 81,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 81,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 81,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 81,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 85,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 85,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 85,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 85,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 85,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 95,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 95,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 95,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 95,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 95,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 105,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 105,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 105,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 89,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 105,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 105,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 110,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 14,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 110,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 15,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 110,
+            "target_subscripts": [
+              "*",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 91,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ],
+            "target_array_id": 110,
+            "target_subscripts": [
+              "iex1",
+              "iex2",
+              "iex3",
+              "iex4"
+            ]
+          }
+        ],
+        "distribute": [
+          {
+            "array_id": 50,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 51,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 52,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 53,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 54,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 55,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 56,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 57,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 58,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 59,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 60,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 61,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 62,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 63,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 64,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 65,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 66,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 67,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 68,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 69,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 70,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 35
+          },
+          {
+            "array_id": 71,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 36
+          },
+          {
+            "array_id": 72,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 37
+          },
+          {
+            "array_id": 73,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 38
+          },
+          {
+            "array_id": 74,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 39
+          },
+          {
+            "array_id": 76,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 77,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 78,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 79,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 80,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 81,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 82,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 83,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 84,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 85,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 86,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 87,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 88,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 89,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 90,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 91,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 92,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 93,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 94,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 95,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 96,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 97,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 98,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 99,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 100,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 101,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 102,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 103,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 104,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 105,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 103
+          },
+          {
+            "array_id": 106,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "BLOCK",
+              "*"
+            ],
+            "line": 104
+          },
+          {
+            "array_id": 107,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 108,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 109,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          },
+          {
+            "array_id": 111,
+            "distribution_spec": [
+              "*",
+              "BLOCK",
+              "*",
+              "BLOCK"
+            ],
+            "line": 105
+          },
+          {
+            "array_id": 112,
+            "distribution_spec": [
+              "*",
+              "*",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 106
+          },
+          {
+            "array_id": 113,
+            "distribution_spec": [
+              "*",
+              "*",
+              "*",
+              "BLOCK"
+            ],
+            "line": 107
+          }
+        ],
+        "parallel": [
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              13,
+              12,
+              12,
+              5
+            ],
+            "line": 56,
+            "loops_count": 4,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.9285714285714284,
+            "iterations_count": [
+              1,
+              12,
+              12
+            ],
+            "line": 66,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.9506172839506173,
+            "iterations_count": [
+              0,
+              10
+            ],
+            "line": 90,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.9506172839506173,
+            "iterations_count": [
+              1,
+              10
+            ],
+            "line": 185,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.962962962962963,
+            "iterations_count": [
+              1,
+              10
+            ],
+            "line": 280,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              1,
+              10,
+              10
+            ],
+            "line": 51,
+            "loops_count": 3,
+            "reductions": [
+              0
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              1,
+              10,
+              0,
+              -18300
+            ],
+            "line": 52,
+            "loops_count": 4,
+            "reductions": [
+              1
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              15,
+              14
+            ],
+            "line": 66,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              0,
+              10
+            ],
+            "line": 73,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [
+              0
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.0,
+            "iterations_count": [
+              -9,
+              9
+            ],
+            "line": 86,
+            "loops_count": 2,
+            "reductions": [
+              2
+            ],
+            "remote_accesses": [],
+            "shadow_renews": [
+              0,
+              1
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              15,
+              14
+            ],
+            "line": 100,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              -10,
+              10
+            ],
+            "line": 108,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [
+              1
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              1,
+              -100
+            ],
+            "line": 118,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [
+              2
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.0,
+            "iterations_count": [
+              9,
+              9
+            ],
+            "line": 128,
+            "loops_count": 2,
+            "reductions": [
+              3
+            ],
+            "remote_accesses": [],
+            "shadow_renews": [
+              2,
+              3
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              15,
+              14
+            ],
+            "line": 142,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              -10,
+              9
+            ],
+            "line": 150,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [
+              3
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              -10,
+              9
+            ],
+            "line": 160,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [
+              4
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.0,
+            "iterations_count": [
+              1,
+              8
+            ],
+            "line": 170,
+            "loops_count": 2,
+            "reductions": [
+              4
+            ],
+            "remote_accesses": [],
+            "shadow_renews": [
+              4,
+              5
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.3636363636363635,
+            "iterations_count": [
+              13,
+              12,
+              12
+            ],
+            "line": 36,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              6
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.4583333333333335,
+            "iterations_count": [
+              0,
+              10,
+              10
+            ],
+            "line": 54,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.25,
+            "iterations_count": [
+              13,
+              12
+            ],
+            "line": 51,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.25,
+            "iterations_count": [
+              1,
+              12
+            ],
+            "line": 70,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.25,
+            "iterations_count": [
+              1,
+              12
+            ],
+            "line": 89,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 3.225806451612903,
+            "iterations_count": [
+              22
+            ],
+            "line": 53,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [
+              0
+            ],
+            "computational_intensity": 2.9498381877022655,
+            "iterations_count": [
+              11,
+              10,
+              10
+            ],
+            "line": 189,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [
+              1
+            ],
+            "computational_intensity": 2.907766990291262,
+            "iterations_count": [
+              1,
+              10,
+              10
+            ],
+            "line": 437,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.6666666666666666,
+            "iterations_count": [
+              1,
+              10,
+              10,
+              5
+            ],
+            "line": 691,
+            "loops_count": 4,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          }
+        ],
+        "realign": [
+          {
+            "line": 86,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 58,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 88,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 58,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 177,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 179,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 181,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 57,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 183,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 57,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 272,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 274,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 276,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 56,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 278,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 56,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 363,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 5,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 365,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 9,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 55,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 49,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 91,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 66,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 68,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 92,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 85,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 87,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 93,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 100,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 90,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 51,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 104,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          },
+          {
+            "line": 78,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "source_array_id": 2,
+            "source_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ],
+            "target_array_id": 100,
+            "target_subscripts": [
+              "iex0",
+              "iex1",
+              "iex2",
+              "iex3"
+            ]
+          }
+        ],
+        "redistribute": [],
+        "reduction": [
+          {
+            "elements_count": 1,
+            "line": 51,
+            "operation": "sum",
+            "reduction_type": "ARRAY",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 52,
+            "operation": "sum",
+            "reduction_type": "ARRAY",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 86,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 128,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 170,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          }
+        ],
+        "remote_access": [
+          {
+            "array_id": 2,
+            "file": "pintgr.f",
+            "line": 73,
+            "subscripts": [
+              ":",
+              ":",
+              ":",
+              ":"
+            ]
+          },
+          {
+            "array_id": 2,
+            "file": "pintgr.f",
+            "line": 108,
+            "subscripts": [
+              ":",
+              ":",
+              ":",
+              ":"
+            ]
+          },
+          {
+            "array_id": 2,
+            "file": "pintgr.f",
+            "line": 118,
+            "subscripts": [
+              ":",
+              ":",
+              ":",
+              ":"
+            ]
+          },
+          {
+            "array_id": 2,
+            "file": "pintgr.f",
+            "line": 150,
+            "subscripts": [
+              ":",
+              ":",
+              ":",
+              ":"
+            ]
+          },
+          {
+            "array_id": 2,
+            "file": "pintgr.f",
+            "line": 160,
+            "subscripts": [
+              ":",
+              ":",
+              ":",
+              ":"
+            ]
+          }
+        ],
+        "shadow_renew": [
+          {
+            "array_id": 31,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 86,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 32,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 86,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 31,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 128,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 32,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 128,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 31,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 170,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 32,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 170,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 2,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 36,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "launch_grid": {
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "total_processes": 0
+      },
+      "parallel_execution_fraction": 0.9951107670275351,
+      "sequential_execution_time_sec": 0.0
+    }
+  }
+]

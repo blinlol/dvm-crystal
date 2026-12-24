@@ -5,6 +5,7 @@ import yaml
 from typing import Dict, List, Any, Optional
 import os
 import json
+from .npb_params import is_npb_program, normalize_npb_params, npb_param_dir, parse_npb_class
 
 logger = logging.getLogger(__name__)
 
@@ -58,31 +59,43 @@ class DVMHFeatureSpaceCreator:
         features['parallel_execution_fraction'] = program_info.get('parallel_execution_fraction', 0)
         
         # Анализ массивов
-        arrays_info = program_info.get('arrays_info', [])
+        arrays_info = [
+            array for array in (program_info.get('arrays_info') or [])
+            if array.get('kind') != 'template'
+        ]
         if arrays_info:
             features['arrays_count'] = len(arrays_info)
             
             total_elements = 0
             total_size_bytes = 0
+            known_array_sizes = 0
             max_dimension = 0
             min_dimension = float('inf')
             dimension_list = []
             
             for array in arrays_info:
+                dimensions = array['dimensions']
                 elements = 1
-                for dim in array['dimensions']:
+                for dim in dimensions:
+                    if dim is None:
+                        continue
                     elements *= dim
                     max_dimension = max(max_dimension, dim)
                     min_dimension = min(min_dimension, dim)
                     dimension_list.append(dim)
                 
+                if not dimensions or None in dimensions:
+                    continue
+                known_array_sizes += 1
                 size_bytes = elements * array['element_size_bytes']
                 total_elements += elements
                 total_size_bytes += size_bytes
             
             features['total_array_elements'] = total_elements
             features['total_array_size_bytes'] = total_size_bytes
-            features['avg_array_size_bytes'] = total_size_bytes / len(arrays_info)
+            features['avg_array_size_bytes'] = (
+                total_size_bytes / known_array_sizes if known_array_sizes else 0
+            )
             features['max_array_dimension'] = max_dimension
             features['min_array_dimension'] = min_dimension if min_dimension != float('inf') else 0
             features['avg_array_dimension'] = np.mean(dimension_list) if dimension_list else 0
@@ -323,6 +336,9 @@ class DVMHFeatureSpaceCreator:
     def _param_feature_values(self, params: Optional[Dict]) -> Dict[str, float]:
         features = {}
         for key, value in (params or {}).items():
+            if key == 'CLASS' and isinstance(value, str) and parse_npb_class(f'CLASS{value}'):
+                features[f'param_CLASS{value}'] = 1.0
+                continue
             if isinstance(value, bool):
                 numeric = 1.0 if value else 0.0
             elif isinstance(value, (int, float)):
@@ -333,6 +349,19 @@ class DVMHFeatureSpaceCreator:
                 except (TypeError, ValueError):
                     continue
             features[f'param_{key}'] = numeric
+        return features
+
+    def _npb_coverage_features(self, coverage: Dict) -> Dict[str, float]:
+        sapfor_available = coverage.get('sapfor') == 'ok'
+        features = self.extract_static_program_features(
+            coverage.get('program_info', {}) if sapfor_available else {}
+        )
+        total_lines = coverage.get('executable_lines', 0)
+        features['gcov_line_coverage'] = (
+            coverage['executed_lines'] / total_lines
+            if coverage.get('gcov') == 'ok' and total_lines else np.nan
+        )
+        features['sapfor_available'] = float(sapfor_available)
         return features
 
     def _format_launch_config(self, grid: List[int], threads: int, params: Optional[Dict]) -> str:
@@ -374,9 +403,9 @@ class DVMHFeatureSpaceCreator:
         
         program_data = data[program_name]
         program_info = program_data.get('program_info', {})
-        
-        # Извлекаем статические признаки программы
-        static_features = self.extract_static_program_features(program_info)
+        npb = is_npb_program(program_name)
+        static_features = self.extract_static_program_features(program_info) if not npb else {}
+        coverage_by_params = program_data.get('coverage_by_params', {})
         
         # Получаем данные о запусках
         launches = program_info.get('launches', [])
@@ -384,9 +413,18 @@ class DVMHFeatureSpaceCreator:
             raise ValueError(f"No launch data found for program {program_name}")
         
         grouped_launches: Dict[str, List[Dict]] = {}
+        launches_with_params = []
+        npb_features = {}
         for launch in launches:
-            params_key = self._params_group_key(launch.get('params'))
+            params = launch.get('params') or {}
+            if npb:
+                params = normalize_npb_params(params)
+            params_key = self._params_group_key(params)
+            launches_with_params.append((launch, params, params_key))
             grouped_launches.setdefault(params_key, []).append(launch)
+            if npb and params_key not in npb_features:
+                coverage = coverage_by_params.get(npb_param_dir(params), {})
+                npb_features[params_key] = self._npb_coverage_features(coverage)
 
         baselines = {
             params_key: self._baseline_time_for_group(group, program_name, params_key)
@@ -394,14 +432,11 @@ class DVMHFeatureSpaceCreator:
         }
 
         rows = []
-        for launch in launches:
+        for launch, params, params_key in launches_with_params:
             grid = launch['grid']
             threads = launch['threads']
             parallel_time = launch['execution_time']
-            params = launch.get('params') or {}
-            params_key = self._params_group_key(params)
-
-            row = static_features.copy()
+            row = (npb_features[params_key] if npb else static_features).copy()
             row.update(self.extract_launch_configuration_features(grid, threads))
             row.update(self._param_feature_values(params))
             row['target_speedup'] = self.calculate_speedup(baselines[params_key], parallel_time)

@@ -1,6 +1,6 @@
 {
-  "total_features": 74,
-  "numeric_features": 70,
+  "total_features": 80,
+  "numeric_features": 76,
   "categorical_features": 4,
   "feature_list": [
     "sequential_execution_time",
@@ -63,10 +63,14 @@
     "param_AN2",
     "param_AN3",
     "param_AN4",
+    "param_BL",
     "param_BN1",
     "param_BN2",
     "param_BN3",
     "param_BN4",
+    "param_CLASSA",
+    "param_CLASSS",
+    "param_CLASSW",
     "param_ITMAX",
     "param_K",
     "param_L",
@@ -76,6 +80,8 @@
     "parallel_execution_time",
     "program_name",
     "launch_config",
+    "gcov_line_coverage",
+    "sapfor_available",
     "normalized_parallel_time"
   ],
   "feature_types": {
@@ -139,10 +145,14 @@
     "param_AN2": "float64",
     "param_AN3": "float64",
     "param_AN4": "float64",
+    "param_BL": "float64",
     "param_BN1": "float64",
     "param_BN2": "float64",
     "param_BN3": "float64",
     "param_BN4": "float64",
+    "param_CLASSA": "float64",
+    "param_CLASSS": "float64",
+    "param_CLASSW": "float64",
     "param_ITMAX": "float64",
     "param_K": "float64",
     "param_L": "float64",
@@ -152,12 +162,14 @@
     "parallel_execution_time": "float64",
     "program_name": "object",
     "launch_config": "object",
+    "gcov_line_coverage": "float64",
+    "sapfor_available": "float64",
     "normalized_parallel_time": "float64"
   },
   "dataset_shape": [
-    2027,
-    74
+    2132,
+    80
   ],
-  "programs_count": 16,
-  "launches_count": 2027
+  "programs_count": 28,
+  "launches_count": 2132
 }

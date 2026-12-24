@@ -129,11 +129,9 @@ def mode_collect(args):
     if success:
         logger.info("Сбор данных завершен успешно")
         
-        # Очистка результатов (удаление временных файлов)
-        collector.cleanup_results_directories(results_dir)
-        
-        # Сбор проблемных файлов
-        collector.collect_problem_files(source_dir, results_dir)
+        if not collector.is_npb_source(source_dir):
+            collector.cleanup_results_directories(results_dir)
+            collector.collect_problem_files(source_dir, results_dir)
         
         return 0
     else:

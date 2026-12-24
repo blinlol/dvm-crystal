@@ -1,0 +1,734 @@
+[
+  {
+    "cluster_info": {
+      "cores_per_node": 0,
+      "memory_per_node_gb": 0,
+      "network_bandwidth_gbps": 0,
+      "network_latency_ms": 0,
+      "num_nodes": 0,
+      "threads_per_node": 0
+    }
+  },
+  {
+    "program_info": {
+      "arrays_info": [
+        {
+          "dimensions": [
+            11200
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_0_aelt"
+        },
+        {
+          "dimensions": [
+            89600
+          ],
+          "element_size_bytes": 4,
+          "name": "f1_0_colidx"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_0_start"
+        },
+        {
+          "dimensions": [
+            89600
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_1_a"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 4,
+          "name": "f1_1_rowstr"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f3_1_elapsed"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_2_x"
+        },
+        {
+          "dimensions": [
+            1400
+          ],
+          "element_size_bytes": 4,
+          "name": "f1_2_iv"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_3_z"
+        },
+        {
+          "dimensions": [
+            1400
+          ],
+          "element_size_bytes": 4,
+          "name": "f1_3_arow"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_4_p"
+        },
+        {
+          "dimensions": [
+            11200
+          ],
+          "element_size_bytes": 4,
+          "name": "f1_4_acol"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_5_q"
+        },
+        {
+          "dimensions": [
+            1401
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_6_r"
+        },
+        {
+          "dimensions": [
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_205_gbl"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_774_a"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_774_x"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_774_z"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_777_colidx"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_777_rowstr"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_779_p"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_779_q"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_779_r"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_956_colidx"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_956_rowstr"
+        },
+        {
+          "dimensions": [
+            8,
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_957_acol"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_957_arow"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_957_iv"
+        },
+        {
+          "dimensions": [
+            8,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_958_aelt"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_959_a"
+        },
+        {
+          "dimensions": [
+            8
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_988_ivc"
+        },
+        {
+          "dimensions": [
+            8
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_989_vc"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1042_colidx"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1042_rowstr"
+        },
+        {
+          "dimensions": [
+            null,
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1044_acol"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1044_arow"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1045_a"
+        },
+        {
+          "dimensions": [
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1045_aelt"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1051_nzloc"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1211_v"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1212_iv"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_1291_iv"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1292_v"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_1638_y"
+        },
+        {
+          "declaration": {
+            "file": "cg.f",
+            "line": 226
+          },
+          "dimension_bounds": [
+            "na + 2"
+          ],
+          "dimensions": [
+            1402
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ttt"
+        }
+      ],
+      "average_parallel_line_executions": 2087012.156862745,
+      "directives": {
+        "across": [],
+        "align": [
+          {
+            "line": 228,
+            "rules": [
+              [
+                0,
+                1
+              ]
+            ],
+            "source_array_id": 8,
+            "source_subscripts": [
+              "i"
+            ],
+            "target_array_id": 44,
+            "target_subscripts": [
+              "i"
+            ]
+          },
+          {
+            "line": 230,
+            "rules": [
+              [
+                0,
+                1
+              ]
+            ],
+            "source_array_id": 6,
+            "source_subscripts": [
+              "i"
+            ],
+            "target_array_id": 8,
+            "target_subscripts": [
+              "i"
+            ]
+          },
+          {
+            "line": 231,
+            "rules": [
+              [
+                0,
+                1
+              ]
+            ],
+            "source_array_id": 13,
+            "source_subscripts": [
+              "i"
+            ],
+            "target_array_id": 8,
+            "target_subscripts": [
+              "i"
+            ]
+          },
+          {
+            "line": 232,
+            "rules": [
+              [
+                0,
+                1
+              ]
+            ],
+            "source_array_id": 10,
+            "source_subscripts": [
+              "i"
+            ],
+            "target_array_id": 8,
+            "target_subscripts": [
+              "i"
+            ]
+          },
+          {
+            "line": 233,
+            "rules": [
+              [
+                0,
+                1
+              ]
+            ],
+            "source_array_id": 12,
+            "source_subscripts": [
+              "i"
+            ],
+            "target_array_id": 8,
+            "target_subscripts": [
+              "i"
+            ]
+          }
+        ],
+        "distribute": [
+          {
+            "array_id": 44,
+            "distribution_spec": [
+              "BLOCK"
+            ],
+            "line": 227
+          }
+        ],
+        "parallel": [
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1402
+            ],
+            "line": 367,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1401
+            ],
+            "line": 371,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              1401
+            ],
+            "line": 410,
+            "loops_count": 1,
+            "reductions": [
+              0,
+              1
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              1402
+            ],
+            "line": 423,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1402
+            ],
+            "line": 439,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              21015
+            ],
+            "line": 485,
+            "loops_count": 1,
+            "reductions": [
+              2,
+              3
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              21016
+            ],
+            "line": 505,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              22432
+            ],
+            "line": 799,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              22416
+            ],
+            "line": 814,
+            "loops_count": 1,
+            "reductions": [
+              4
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              560400
+            ],
+            "line": 835,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [
+              0
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              560400
+            ],
+            "line": 844,
+            "loops_count": 1,
+            "reductions": [
+              5
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              560400
+            ],
+            "line": 854,
+            "loops_count": 1,
+            "reductions": [
+              6
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.0,
+            "iterations_count": [
+              560416
+            ],
+            "line": 865,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 1.5,
+            "iterations_count": [
+              22416
+            ],
+            "line": 882,
+            "loops_count": 1,
+            "reductions": [],
+            "remote_accesses": [
+              1
+            ],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.8333333333333334,
+            "iterations_count": [
+              22416
+            ],
+            "line": 895,
+            "loops_count": 1,
+            "reductions": [
+              7
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          }
+        ],
+        "realign": [],
+        "redistribute": [],
+        "reduction": [
+          {
+            "elements_count": 1,
+            "line": 410,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 410,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 485,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 485,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 814,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 844,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 854,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 895,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          }
+        ],
+        "remote_access": [
+          {
+            "array_id": 20,
+            "file": "cg.f",
+            "line": 835,
+            "subscripts": [
+              ":"
+            ]
+          },
+          {
+            "array_id": 17,
+            "file": "cg.f",
+            "line": 882,
+            "subscripts": [
+              ":"
+            ]
+          }
+        ],
+        "shadow_renew": []
+      },
+      "launch_grid": {
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "total_processes": 0
+      },
+      "parallel_execution_fraction": 0.7671836141945981,
+      "sequential_execution_time_sec": 0.0
+    }
+  }
+]

@@ -4,6 +4,7 @@ logs
 test.ipynb
 **/__pycache__
 .venv
+/.cache/npb-sapfor/
 data/**/*.log
 data/**/*.gcov
 Sapfor_F

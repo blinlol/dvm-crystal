@@ -3,9 +3,12 @@ data_collection:
   default_source_dir: "../dvm-crystal-data/data"
   results_directory: "./data/raw"
   problems_directory: "./problems"
+  npb_manifest: "../dvm-crystal-data/configs/npb.yaml"
   
   # Путь к SAPFOR
   sapfor_executable: "Sapfor_F"
+  # Исходники отдельной сборки SAPFOR для NPB
+  npb_sapfor_source: "../SAPFOR"
   
   # Поддерживаемые расширения файлов
   file_extensions: [".f", ".f90", ".fdv"]

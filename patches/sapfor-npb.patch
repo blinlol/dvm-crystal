@@ -1,0 +1,404 @@
+--- a/src/Predictor/PredictScheme.cpp
++++ b/src/Predictor/PredictScheme.cpp
+@@ -284,15 +284,103 @@
+     return info;
+ }
+ 
+-static json parseDistribution(const map<DIST::Array*, int>& byPos, SgSymbol* arr, SgExpression* list, int line)
++static SgStatement* findPointerDeclaration(SgSymbol* symbol)
++{
++    auto scope = symbol->scope();
++    if (!scope)
++        return NULL;
++    auto end = scope->lastNodeOfStmt();
++    for (auto st = scope->lexNext(); st && st != end; st = st->lexNext())
++    {
++        if (st->variant() == DVM_POINTER_DIR)
++        {
++            for (auto list = st->expr(0); list; list = list->rhs())
++                if (list->lhs() && list->lhs()->symbol() == symbol)
++                    return st;
++        }
++        if (!isDVM_stat(st) && !isSPF_stat(st) && isSgExecutableStatement(st))
++            break;
++    }
++    return NULL;
++}
++
++static void appendDimension(json& dimensions, const pair<int, int>& bounds)
++{
++    if (bounds == pair<int, int>{ -1, -1 } || bounds.first > bounds.second)
++        dimensions.push_back(nullptr);
++    else
++        dimensions.push_back((int64_t)bounds.second - bounds.first + 1);
++}
++
++class PredictorArrays
++{
++public:
++    map<DIST::Array*, int> registered;
++    map<SgSymbol*, int> directiveOnly;
++    json& arrays;
++
++    int id(SgSymbol* symbol)
++    {
++        if (!symbol)
++            printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
++        symbol = OriginalSymbol(symbol);
++        auto declaration = declaratedInStmt(symbol, NULL, false);
++        auto array = getArrayFromDeclarated(declaration, symbol->identifier());
++        if (array && registered.count(array))
++            return registered.at(array);
++
++        auto existing = directiveOnly.find(symbol);
++        if (existing != directiveOnly.end())
++            return existing->second;
++
++        json entry = { {"name", symbol->identifier()}, {"dimensions", json::array()} };
++        bool templ = (symbol->attributes() & TEMPLATE_BIT) != 0;
++        auto pointer = (symbol->attributes() & DVM_POINTER_BIT) ? findPointerDeclaration(symbol) : NULL;
++        auto type = isSgArrayType(symbol->type());
++        SgExpression* bounds = type ? type->getDimList() : NULL;
++        SgType* elementType = type ? type->baseType() : NULL;
++        if (pointer)
++        {
++            bounds = pointer->expr(1);
++            elementType = pointer->expr(2)->type();
++            declaration = pointer;
++        }
++        if (!declaration || !bounds || (!templ && !elementType))
++        {
++            __spf_print(1, "Cannot resolve predictor array %s\n", symbol->identifier());
++            printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
++        }
++
++        vector<pair<int, int>> sizes;
++        if (!pointer)
++            getArraySizes(sizes, symbol, declaration, {}, {});
++        entry["dimension_bounds"] = json::array();
++        for (auto list = bounds; list; list = list->rhs())
++        {
++            const auto idx = entry["dimensions"].size();
++            entry["dimension_bounds"].push_back(list->lhs()->unparse());
++            if (idx < sizes.size())
++                appendDimension(entry["dimensions"], sizes[idx]);
++            else
++                entry["dimensions"].push_back(nullptr);
++        }
++
++        entry["element_size_bytes"] = templ ? 0 : getSizeOfType(elementType);
++        entry["kind"] = templ ? "template" : pointer ? "dvm_pointer" : "array";
++        entry["declaration"] = { {"file", declaration->fileName()}, {"line", declaration->lineNumber()} };
++        int position = arrays.size();
++        arrays.push_back(entry);
++        directiveOnly[symbol] = position;
++        return position;
++    }
++};
++
++static json parseDistribution(PredictorArrays& arrays, SgSymbol* arr, SgExpression* list, int line)
+ {
+     json dist;
+-    auto array = getArrayFromDeclarated(declaratedInStmt(arr), arr->identifier());
+-    if (array == NULL || byPos.find(array) == byPos.end())
+-        printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+-    
+     dist["line"] = line;
+-    dist["array_id"] = byPos.at(array);
++    dist["array_id"] = arrays.id(arr);
++    dist["distribution_spec"] = json::array();
+ 
+     while (list)
+     {
+@@ -302,22 +390,14 @@
+     return dist;
+ }
+ 
+-static json parseAlign(const map<DIST::Array*, int>& byPos, SgSymbol* srcArr, SgSymbol* tgtArr,
++static json parseAlign(PredictorArrays& arrays, SgSymbol* srcArr, SgSymbol* tgtArr,
+                        SgExpression *listSrc, SgExpression* listTgt, int line)
+ {
+     json align;
+-
+-    auto arraySrc = getArrayFromDeclarated(declaratedInStmt(srcArr), srcArr->identifier());
+-    if (arraySrc == NULL || byPos.find(arraySrc) == byPos.end())
+-        printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+-
+-    auto arrayTgt = getArrayFromDeclarated(declaratedInStmt(tgtArr), tgtArr->identifier());
+-    if (arrayTgt == NULL || byPos.find(arrayTgt) == byPos.end())
+-        printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+-
+     align["line"] = line;
+-    align["source_array_id"] = byPos.at(arraySrc);
+-    align["target_array_id"] = byPos.at(arrayTgt);
++    align["rules"] = json::array();
++    align["source_array_id"] = arrays.id(srcArr);
++    align["target_array_id"] = arrays.id(tgtArr);
+ 
+     vector<pair<string, SgSymbol*>> srcSymbs;
+     auto list = listSrc;
+@@ -339,8 +419,6 @@
+             if (has)
+             {
+                 getCoefsOfSubscript(coeffs[z], exp, srcSymbs[z].second);
+-                if (coeffs[z].first == 0)
+-                    printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+                 break;
+             }
+         }
+@@ -351,11 +429,17 @@
+     {
+         if (coeffs[z].first == 0)
+             continue;
+-        if (coeffs[z].second)
++        if (coeffs[z].second == 0)
+             align["rules"].push_back({ z, coeffs[z].first });
+         else
+             align["rules"].push_back({ z, coeffs[z].first, coeffs[z].second });
+     }
++    align["source_subscripts"] = json::array();
++    align["target_subscripts"] = json::array();
++    for (auto list = listSrc; list; list = list->rhs())
++        align["source_subscripts"].push_back(list->lhs()->unparse());
++    for (auto list = listTgt; list; list = list->rhs())
++        align["target_subscripts"].push_back(list->lhs()->unparse());
+     return align;
+ }
+ 
+@@ -376,41 +460,56 @@
+ }
+ 
+ static void fillAcrossShadow(vector<pair<pair<Symbol*, string>, vector<pair<int, int>>>>& dirs, SgStatement *st,
+-                             const map<DIST::Array*, int>& byPos, const string& type, json& typed, json& parallel)
++                             PredictorArrays& arrays, const string& type, json& typed, json& parallel)
+ {
+     for (auto& dir : dirs)
+     {
+         auto& symb = dir.first;
+         auto& access = dir.second;
+ 
+-        DIST::Array* arr = getArrayFromDeclarated(declaratedInStmt(symb.first), symb.first->identifier());
+-        if (arr == NULL || byPos.find(arr) == byPos.end())
+-            printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+-
++        auto* arr = getArrayFromDeclarated(declaratedInStmt(symb.first->GetOriginal(), NULL, false), symb.first->identifier());
+         json item;
+         item["line"] = st->lineNumber();
+-        item["array_id"] = byPos.at(arr);
++        item["array_id"] = arrays.id(symb.first->GetOriginal());
+         item["communication_pattern"] = "NEAREST_NEIGHBOR";
++        item["width"] = json::array();
+ 
+         if (access.size())
+         {
+             for (int z = 0; z < access.size(); ++z)
+                 item["width"].push_back({ z, access[z].first, access[z].second });
+         }
+-        else
++        else if (arr)
+         {
+             auto& spec = arr->GetShadowSpec();
+             //TODO: analyze spec of array for shadow
+             for (int z = 0; z < spec.size(); ++z)
+-                item["width"].push_back({ z, 1, 1 });
++                item["width"].push_back({ z, spec[z].first, spec[z].second });
+         }
+ 
+         typed.push_back(item);
+-        parallel["shadow_renews"].push_back(typed.size() - 1);
+-    }
+-}
+-
+-static void parallelDir(const map<DIST::Array*, int>& byPos, SgExpression* spec, SgSymbol* arr, SgExpression* arrSpec, 
++        parallel[type].push_back(typed.size() - 1);
++    }
++}
++
++static void appendRemoteAccess(PredictorArrays& arrays, SgExpression* list, SgStatement* st,
++                               json& remotes, json* references = NULL)
++{
++    while (list)
++    {
++        auto expr = list->lhs();
++        json entry = { {"line", st->lineNumber()}, {"file", st->fileName()},
++                       {"array_id", arrays.id(expr->symbol())}, {"subscripts", json::array()} };
++        for (auto dim = expr->lhs(); dim; dim = dim->rhs())
++            entry["subscripts"].push_back(dim->lhs()->unparse());
++        remotes.push_back(entry);
++        if (references)
++            references->push_back(remotes.size() - 1);
++        list = list->rhs();
++    }
++}
++
++static void parallelDir(PredictorArrays& arrays, SgExpression* spec, SgSymbol* arr, SgExpression* arrSpec, 
+                         SgStatement* st, SgExpression* clauses, const map<int, Gcov_info>& gcov, json& directives,
+                         const map<string, CommonBlock*>& commonBlocks, const map<string, vector<FuncInfo*>>& allFuncInfo)
+ {
+@@ -495,8 +594,11 @@
+         }
+     }
+ 
+-    fillAcrossShadow(directive.shadowRenew, st, byPos, "shadow_renews", shadow_renew, parallel);
+-    fillAcrossShadow(directive.across, st, byPos, "acrosses", across, parallel);
++    fillAcrossShadow(directive.shadowRenew, st, arrays, "shadow_renews", shadow_renew, parallel);
++    fillAcrossShadow(directive.across, st, arrays, "acrosses", across, parallel);
++    for (auto clause = clauses; clause; clause = clause->rhs())
++        if (clause->lhs()->variant() == REMOTE_ACCESS_OP)
++            appendRemoteAccess(arrays, clause->lhs()->lhs(), st, remote_access, &parallel["remote_accesses"]);
+         
+     auto func = getFuncStat(st);
+     auto& funcInFile = allFuncInfo.at(st->fileName());
+@@ -546,7 +648,7 @@
+     }    
+     deleteCFG(cfg);
+ 
+-    parallel["computational_intensity"] = countOfOps > 0 ? ((double)countOfOps / (double)countOfAccess) : 0;
++    parallel["computational_intensity"] = countOfAccess > 0 ? ((double)countOfOps / (double)countOfAccess) : 0;
+ 
+     directives["parallel"].push_back(parallel);
+ }
+@@ -558,7 +660,8 @@
+ {
+     auto& program = info[1]["program_info"];
+ 
+-    map<DIST::Array*, int> byPos;
++    program["arrays_info"] = json::array();
++    PredictorArrays arrays{{}, {}, program["arrays_info"]};
+     int pos = 0;
+     for (auto& arrayElem : declaredArrays)
+     {
+@@ -566,16 +669,21 @@
+         auto& array = arrayElem.second.first;
+         auto sizes = array->GetSizes();
+         for (int z = 0; z < array->GetDimSize(); ++z)
+-            jArray["dimensions"].push_back(sizes[z].second - sizes[z].first + 1);
++            appendDimension(jArray["dimensions"], sizes[z]);
++        if (array->IsTemplate())
++            jArray["kind"] = "template";
+ 
+         jArray["name"] = array->GetName();
+         jArray["element_size_bytes"] = array->GetTypeSize();
+ 
+         program["arrays_info"].push_back(jArray);
+-        byPos[array] = pos++;
++        arrays.registered[array] = pos++;
+     }
+     
+     auto& directives = program["directives"];
++    for (const char* name : { "parallel", "distribute", "redistribute", "align", "realign",
++                              "across", "shadow_renew", "reduction", "remote_access" })
++        directives[name] = json::array();
+     for (auto& byFile : allFuncInfo) 
+     {
+         int ok = SgFile::switchToFile(byFile.first);
+@@ -600,13 +708,11 @@
+                     continue;
+ 
+                 SgExpression* list;
+-                SgExpression* dup;
+-                auto line = 0;
+ 
+                 switch (st->variant())
+                 {
+                 case DVM_PARALLEL_ON_DIR:
+-                    parallelDir(byPos, st->expr(2), 
++                    parallelDir(arrays, st->expr(2), 
+                                 st->expr(0) ? st->expr(0)->symbol() : NULL, 
+                                 st->expr(0) ? st->expr(0)->lhs() : NULL, 
+                                 st, st->expr(1), gcov, directives, commonBlocks, allFuncInfo);
+@@ -619,7 +725,7 @@
+                         list = st->expr(0);
+                         while (list)
+                         {
+-                            directives["distribute"].push_back(parseDistribution(byPos, list->lhs()->symbol(), type->lhs(), st->lineNumber()));
++                            directives["distribute"].push_back(parseDistribution(arrays, list->lhs()->symbol(), type->lhs(), st->lineNumber()));
+                             list = list->rhs();
+                         }
+                     }
+@@ -629,45 +735,31 @@
+                         while (list)
+                         {
+                             if (type->lhs()) // if ALIGN A(...) with B(...)
+-                                directives["align"].push_back(parseAlign(byPos, list->lhs()->symbol(), type->rhs()->symbol(), type->lhs(), type->rhs()->lhs(), st->lineNumber()));
++                                directives["align"].push_back(parseAlign(arrays, list->lhs()->symbol(), type->rhs()->symbol(), type->lhs(), type->rhs()->lhs(), st->lineNumber()));
+                             list = list->rhs();
+                         }
+                     }
+                 }
+                     break;
+                 case DVM_DISTRIBUTE_DIR:
+-                    directives["distribute"].push_back(parseDistribution(byPos, st->expr(0)->lhs()->symbol(), st->expr(1), st->lineNumber()));
++                case DVM_REDISTRIBUTE_DIR:
++                    for (auto targets = st->expr(0); targets; targets = targets->rhs())
++                        directives[st->variant() == DVM_DISTRIBUTE_DIR ? "distribute" : "redistribute"].push_back(
++                            parseDistribution(arrays, targets->lhs()->symbol(), st->expr(1), st->lineNumber()));
+                     break;                
+                 case DVM_ALIGN_DIR:
+-                    directives["align"].push_back(parseAlign(byPos, st->expr(0)->lhs()->symbol(), st->expr(2)->symbol(), st->expr(1), st->expr(2)->lhs(), st->lineNumber()));
+-                    break;
+                 case DVM_REALIGN_DIR:
+-                    directives["realign"].push_back(parseAlign(byPos, st->expr(0)->lhs()->symbol(), st->expr(2)->symbol(), st->expr(1), st->expr(2)->lhs(), st->lineNumber()));
++                    for (auto targets = st->expr(0); targets; targets = targets->rhs())
++                        directives[st->variant() == DVM_ALIGN_DIR ? "align" : "realign"].push_back(
++                            parseAlign(arrays, targets->lhs()->symbol(), st->expr(2)->symbol(),
++                                       st->expr(1), st->expr(2)->lhs(), st->lineNumber()));
+                     break;
+                 case DVM_SHADOW_DIR:
+                     //dirs << "1;" << "SHADOW;" << st->expr(0)->unparse() << "(" << st->expr(1)->unparse() << ");\n";
+                     break;
+                 case DVM_REMOTE_ACCESS_DIR:
+-                    {
+-                        line = st->lexNext()->lineNumber();
+-                        auto it = gcov.find(line);
+-                        auto& info = it->second;
+-                        if (info.getNumLine() != line)
+-                        {
+-                            __spf_print(1, "bad gcov info\n");
+-                            printInternalError(convertFileName(__FILE__).c_str(), __LINE__);
+-                        }
+-
+-                        //dirs << info.getExecutedCount() << ";" << "REMOTE_ACCESS;";
+-                        list = st->expr(0);
+-                        while (list)
+-                        {
+-                            //dirs << list->lhs()->unparse() << ";";
+-                            list = list->rhs();
+-                        }
+-                        //dirs << "\n";
+-                        break;
+-                    }
++                    appendRemoteAccess(arrays, st->expr(0), st, directives["remote_access"]);
++                    break;
+                 default:
+                     //printf("var = %d line %d\n", st->variant(), st->lineNumber());
+                     break;
+--- a/src/DirectiveProcessing/directive_parser.cpp
++++ b/src/DirectiveProcessing/directive_parser.cpp
+@@ -292,6 +292,8 @@
+                 if (exprList->lhs()->variant() == type)
+                 {
+                     SgExpression *listExp = exprList->lhs()->lhs();
++                    if (type == ACROSS_OP && listExp && listExp->variant() == DDOT)
++                        listExp = listExp->rhs();
+                     while (listExp)
+                     {
+                         SgExpression *list = listExp;
+--- a/src/Distribution/ArrayAnalysis.cpp
++++ b/src/Distribution/ArrayAnalysis.cpp
+@@ -299,7 +299,14 @@
+ 
+ 
+             if (!isExecutable)
+-                itNew->second.first->AddDeclInfo(make_pair(st->fileName(), st->lineNumber()), filesInProj, globalFile, new Symbol(symb));
++            {
++                auto* array = itNew->second.first;
++                array->AddDeclInfo(make_pair(st->fileName(), st->lineNumber()), filesInProj, globalFile, new Symbol(symb));
++                // The type and shape of a COMMON array can be declared separately.
++                // Keep the symbol at the declaration used by getArrayFromDeclarated.
++                if (arrayLocation.first == DIST::l_COMMON && st != decl)
++                    array->AddDeclInfo(make_pair(decl->fileName(), decl->lineNumber()), filesInProj, globalFile, new Symbol(symb));
++            }
+ 
+             if (isExecutable)
+             {

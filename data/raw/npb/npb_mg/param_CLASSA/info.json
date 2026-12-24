@@ -1,0 +1,1870 @@
+[
+  {
+    "cluster_info": {
+      "cores_per_node": 0,
+      "memory_per_node_gb": 0,
+      "network_bandwidth_gbps": 0,
+      "network_latency_ms": 0,
+      "num_nodes": 0,
+      "threads_per_node": 0
+    }
+  },
+  {
+    "program_info": {
+      "arrays_info": [
+        {
+          "dimensions": [
+            133128,
+            4
+          ],
+          "element_size_bytes": 8,
+          "name": "f7_0_buff"
+        },
+        {
+          "dimensions": [
+            4
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_0_a"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f6_0_dead"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f5_0_ir"
+        },
+        {
+          "dimensions": [
+            3,
+            3,
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_0_nbr"
+        },
+        {
+          "dimensions": [
+            8
+          ],
+          "element_size_bytes": 4,
+          "name": "f4_0_debug_vec"
+        },
+        {
+          "dimensions": [
+            19704488
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_0_u"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f8_0_p_u_ir"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_0_start"
+        },
+        {
+          "dimensions": [
+            4
+          ],
+          "element_size_bytes": 8,
+          "name": "f10_1_c"
+        },
+        {
+          "dimensions": [
+            3,
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f6_1_give_ex"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f5_1_m1"
+        },
+        {
+          "dimensions": [
+            3,
+            3
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_1_msg_type"
+        },
+        {
+          "dimensions": [
+            19704488
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_1_r"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f8_1_p_r_ir"
+        },
+        {
+          "dimensions": [
+            64
+          ],
+          "element_size_bytes": 8,
+          "name": "f2_1_elapsed"
+        },
+        {
+          "dimensions": [
+            3,
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f6_2_take_ex"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f5_2_m2"
+        },
+        {
+          "dimensions": [
+            3,
+            3,
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_2_msg_id"
+        },
+        {
+          "dimensions": [
+            17173512
+          ],
+          "element_size_bytes": 8,
+          "name": "f9_2_v"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f5_3_m3"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_3_nx"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_4_ny"
+        },
+        {
+          "dimensions": [
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f3_5_nz"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_14_z"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f15_19_r"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f17_22_u"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_26_z"
+        },
+        {
+          "dimensions": [
+            258
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_26_zz"
+        },
+        {
+          "dimensions": [
+            10,
+            2
+          ],
+          "element_size_bytes": 8,
+          "name": "f0_33_ten"
+        },
+        {
+          "dimensions": [
+            10,
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_34_j1"
+        },
+        {
+          "dimensions": [
+            10,
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_34_j2"
+        },
+        {
+          "dimensions": [
+            10,
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_34_j3"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_35_r"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f12_35_s"
+        },
+        {
+          "dimensions": [
+            4,
+            10,
+            2
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_35_jg"
+        },
+        {
+          "dimensions": [
+            4
+          ],
+          "element_size_bytes": 4,
+          "name": "f0_35_jg_temp"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f16_37_u"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f16_37_z"
+        },
+        {
+          "dimensions": [
+            4
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_38_a"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_38_r"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_38_u"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f13_38_v"
+        },
+        {
+          "dimensions": [
+            4
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_39_c"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_39_r"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f14_39_u"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_43_a"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_43_z"
+        },
+        {
+          "dimensions": [
+            3
+          ],
+          "element_size_bytes": 4,
+          "name": "f11_70_pdim"
+        },
+        {
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_73_a"
+        },
+        {
+          "dimensions": [
+            3
+          ],
+          "element_size_bytes": 4,
+          "name": "f11_158_dims"
+        },
+        {
+          "dimensions": [
+            3,
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f11_181_mi"
+        },
+        {
+          "dimensions": [
+            3,
+            9
+          ],
+          "element_size_bytes": 4,
+          "name": "f11_182_ng"
+        },
+        {
+          "dimensions": [
+            null
+          ],
+          "element_size_bytes": 8,
+          "name": "f1_379_y"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "setupDVM.f",
+            "line": 19
+          },
+          "dimension_bounds": [
+            "m1(k) + 1",
+            "m2(k) + 1",
+            "m3(k) + 1"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext_v_down"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_r_j"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_r_k"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "setupDVM.f",
+            "line": 49
+          },
+          "dimension_bounds": [
+            "m1(k) + 1",
+            "m2(k) + 1",
+            "m3(k) + 1"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext_v_up"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_u_j"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_u_k"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_r_k"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 43
+          },
+          "dimension_bounds": [
+            "nv1",
+            "nv2",
+            "nv3"
+          ],
+          "dimensions": [
+            258,
+            258,
+            258
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext"
+        },
+        {
+          "declaration": {
+            "file": "setupDVM.f",
+            "line": 73
+          },
+          "dimension_bounds": [
+            "m1(lb)",
+            "m2(lb)",
+            "m3(lb)"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext_bottom"
+        },
+        {
+          "declaration": {
+            "file": "setupDVM.f",
+            "line": 76
+          },
+          "dimension_bounds": [
+            "m1(lt) + 1",
+            "m2(lt) + 1",
+            "m3(lt) + 1"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 0,
+          "kind": "template",
+          "name": "ext_last"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_u_k"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_r_k"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "p_curr_u_j"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "pu"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "pr"
+        },
+        {
+          "declaration": {
+            "file": "dvmvars.h",
+            "line": 21
+          },
+          "dimension_bounds": [
+            ":",
+            ":",
+            ":"
+          ],
+          "dimensions": [
+            null,
+            null,
+            null
+          ],
+          "element_size_bytes": 8,
+          "kind": "dvm_pointer",
+          "name": "pv"
+        }
+      ],
+      "average_parallel_line_executions": 32812147.47878788,
+      "directives": {
+        "across": [],
+        "align": [],
+        "distribute": [
+          {
+            "array_id": 54,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 55,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 56,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 57,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 58,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 59,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 20
+          },
+          {
+            "array_id": 62,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 63,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 50
+          },
+          {
+            "array_id": 67,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 44
+          },
+          {
+            "array_id": 1,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 9,
+            "distribution_spec": [
+              "*"
+            ],
+            "line": 57
+          },
+          {
+            "array_id": 68,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 74
+          },
+          {
+            "array_id": 69,
+            "distribution_spec": [
+              "BLOCK",
+              "BLOCK",
+              "BLOCK"
+            ],
+            "line": 77
+          }
+        ],
+        "parallel": [
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              73,
+              180
+            ],
+            "line": 26,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1,
+              180
+            ],
+            "line": 35,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              1,
+              182
+            ],
+            "line": 46,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1,
+              182
+            ],
+            "line": 55,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.5,
+            "iterations_count": [
+              1,
+              179
+            ],
+            "line": 66,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              1,
+              179
+            ],
+            "line": 75,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 4.0,
+            "iterations_count": [
+              1,
+              1
+            ],
+            "line": 45,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              0
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 4.0,
+            "iterations_count": [
+              -1340,
+              84
+            ],
+            "line": 86,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              1
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 3.6511627906976742,
+            "iterations_count": [
+              0,
+              0,
+              0
+            ],
+            "line": 132,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              2
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.0,
+            "iterations_count": [
+              257,
+              256,
+              256
+            ],
+            "line": 34,
+            "loops_count": 3,
+            "reductions": [
+              0,
+              1
+            ],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.2903225806451615,
+            "iterations_count": [
+              1,
+              1
+            ],
+            "line": 57,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              3
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.2903225806451615,
+            "iterations_count": [
+              -2590,
+              169
+            ],
+            "line": 101,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              4
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.7209302325581395,
+            "iterations_count": [
+              1,
+              1
+            ],
+            "line": 48,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              5
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 2.7209302325581395,
+            "iterations_count": [
+              -4374,
+              205
+            ],
+            "line": 106,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              6
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 8.61111111111111,
+            "iterations_count": [
+              1,
+              1
+            ],
+            "line": 45,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              7
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 8.673913043478262,
+            "iterations_count": [
+              -1305,
+              84
+            ],
+            "line": 103,
+            "loops_count": 2,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": [
+              8
+            ]
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.0,
+            "iterations_count": [
+              61,
+              158,
+              213
+            ],
+            "line": 19,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          },
+          {
+            "acrosses": [],
+            "computational_intensity": 0.6666666666666666,
+            "iterations_count": [
+              23,
+              258,
+              258
+            ],
+            "line": 401,
+            "loops_count": 3,
+            "reductions": [],
+            "remote_accesses": [],
+            "shadow_renews": []
+          }
+        ],
+        "realign": [
+          {
+            "line": 26,
+            "rules": [
+              [
+                0,
+                2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                2,
+                2,
+                -1
+              ]
+            ],
+            "source_array_id": 60,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 59,
+            "target_subscripts": [
+              "2 * i - 1",
+              "2 * j - 1",
+              "2 * k - 1"
+            ]
+          },
+          {
+            "line": 27,
+            "rules": [],
+            "source_array_id": 61,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 59,
+            "target_subscripts": [
+              "i + t1",
+              "j + t2",
+              "k + t3"
+            ]
+          },
+          {
+            "line": 52,
+            "rules": [
+              [
+                0,
+                2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                2,
+                2,
+                -1
+              ]
+            ],
+            "source_array_id": 64,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 63,
+            "target_subscripts": [
+              "2 * i - 1",
+              "2 * j - 1",
+              "2 * k - 1"
+            ]
+          },
+          {
+            "line": 53,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 65,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 63,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 54,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 66,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 63,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 126,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 70,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 68,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 127,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 71,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 68,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 146,
+            "rules": [
+              [
+                0,
+                2,
+                -1
+              ],
+              [
+                1,
+                2,
+                -1
+              ],
+              [
+                2,
+                2,
+                -1
+              ]
+            ],
+            "source_array_id": 72,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 69,
+            "target_subscripts": [
+              "2 * i - 1",
+              "2 * j - 1",
+              "2 * k - 1"
+            ]
+          },
+          {
+            "line": 147,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 73,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 69,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 148,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 74,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 69,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          },
+          {
+            "line": 149,
+            "rules": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "source_array_id": 75,
+            "source_subscripts": [
+              "i",
+              "j",
+              "k"
+            ],
+            "target_array_id": 69,
+            "target_subscripts": [
+              "i",
+              "j",
+              "k"
+            ]
+          }
+        ],
+        "redistribute": [],
+        "reduction": [
+          {
+            "elements_count": 1,
+            "line": 34,
+            "operation": "max",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          },
+          {
+            "elements_count": 1,
+            "line": 34,
+            "operation": "sum",
+            "reduction_type": "SCALAR",
+            "size_bytes": 8
+          }
+        ],
+        "remote_access": [],
+        "shadow_renew": [
+          {
+            "array_id": 38,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 45,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 38,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 86,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 38,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 132,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 44,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 57,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 44,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 101,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 41,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 48,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 41,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 106,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 33,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 45,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "array_id": 33,
+            "communication_pattern": "NEAREST_NEIGHBOR",
+            "line": 103,
+            "width": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        ]
+      },
+      "launch_grid": {
+        "dimensions": [
+          0,
+          0,
+          0
+        ],
+        "total_processes": 0
+      },
+      "parallel_execution_fraction": 0.999993512884365,
+      "sequential_execution_time_sec": 0.0
+    }
+  }
+]

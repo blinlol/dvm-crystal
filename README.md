@@ -134,6 +134,35 @@ sources/
 │   ├── program.f
 ```
 
+#### NAS Parallel Benchmarks
+
+В режиме `collect` NPB собираются по манифесту `data_collection.npb_manifest`.
+Для сбора только NPB из каталога `dvm-crystal` выполните
+
+```bash
+python main.py collect --source ../dvm-crystal-data/data/npb
+python main.py pipeline
+```
+
+Для профилирования нужны GNU Make, C-компилятор, gfortran и gcov. Покрытие
+собирается на верифицированном последовательном запуске и сохраняется
+в `data/raw/npb/<программа>/<набор параметров>/`. Журнал и `coverage.json`
+показывают статус gcov и SAPFOR для каждого набора. Признак
+`gcov_line_coverage` содержит долю выполненных строк, а
+`sapfor_available` показывает наличие отчёта SAPFOR.
+
+При заданном `data_collection.npb_sapfor_source` для NPB используется отдельная сборка
+SAPFOR с патчем `patches/sapfor-npb.patch`. Нужны CMake, C++17 и `patch`.
+Подмодули исходной копии SAPFOR должны быть инициализированы. Сборка
+кешируется в `.cache/npb-sapfor/` по содержимому исходников и патча.
+Команда `collect` требует успешных gcov и SAPFOR для каждого набора NPB.
+
+`pipeline` читает готовые `stat.txt` из `data_aggregation.results_directory`.
+Ускорение NPB считается по `Execution time` интервала `LEVEL=0`
+относительно запуска с одним процессом и одним потоком того же варианта,
+класса и размера блока. Чтобы пересчитать старый датасет, запустите
+`pipeline` на исходных отчётах.
+
 ### 2. Агрегация и создание признакового пространства
 ```bash
 # Только агрегация
